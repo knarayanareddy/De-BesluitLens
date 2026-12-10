@@ -48,9 +48,9 @@ diff or on GitHub. They are read server-side only and never reach the browser.
 | `npm run setup:keys` | guided provisioning of `GREENPT_API_KEY` (chat) and `OPENROUTER_API_KEY` (TTS/STT) into `.env.local` (mode 600, hidden input); `-- --status` shows what is configured without printing values |
 | `npm run typecheck` | `tsc --noEmit` — passes |
 | `npm run lint` | ESLint (Next core-web-vitals + React Compiler rules) — passes |
-| `npm test` | Vitest unit tests (2367 tests in 45 files: 596 behavioural/contract tests and 1771 generated per-case id-resolution checks) — passes (all provider calls mocked) |
+| `npm test` | Vitest unit tests (2395 tests in 48 files: 624 behavioural/contract tests and 1771 generated per-case id-resolution checks) — passes (all provider calls mocked) |
 | `npm run import:package -- <zip> [--dest …]` | imports an externally produced package (a .zip) as a folder — refuses absolute paths, `..` and symlinks, skips `__MACOSX/`/`.DS_Store`, strips the archive's single top folder, and writes `MANIFEST.md` with the archive's SHA-256; `--dry-run` lists what would land |
-| `npm run test:e2e` | Playwright browser tests (73) — passes **keyless**; builds + serves the production app on `:3199` |
+| `npm run test:e2e` | Playwright browser tests (75) — passes **keyless**; builds + serves the production app on `:3199` |
 | `npm run test:e2e:cloud` | Cloud-mode Playwright (`E2E_CLOUD=1`, 7 tests): only `e2e/cloud.spec.ts`, server started with dummy keys, fake mic, **every provider call mocked in the browser** — no live service, no real key needed; serves on `:3201` |
 | `node scripts/smoke-cloud.mjs` | The only **live-provider** test: NL/EN chat + TTS, the full synthetic journey **speak → transcript → GreenPT answer → Fish playback** (the TTS audio is the STT input), optional STT of a supplied clip (`SMOKE_AUDIO`); reports per-call provider, status, response time and failures; prints `SKIP` and exits 0 when no keys are set |
 

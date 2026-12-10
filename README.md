@@ -149,9 +149,9 @@ Results from a local run on 10 Dec 2026 (Node v26.10.0 locally; CI uses Node 22;
 | Install | `npm ci` | 433 packages, 0 vulnerabilities |
 | Types | `npm run typecheck` | passes |
 | Lint | `npm run lint` | passes |
-| Unit / contract | `npm test` | 2367 tests in 45 files: 596 behavioural/contract tests and 1771 generated per-case id-resolution checks |
+| Unit / contract | `npm test` | 2395 tests in 48 files: 624 behavioural/contract tests and 1771 generated per-case id-resolution checks |
 | Build | `npm run build` | passes without secrets |
-| E2E, keyless | `npm run test:e2e` | 73 tests passed |
+| E2E, keyless | `npm run test:e2e` | 75 tests passed |
 | E2E, mocked cloud | `npm run test:e2e:cloud` | 7 tests passed (every provider call mocked) |
 
 CI (`.github/workflows/ci.yml`) runs typecheck, lint, unit tests and build on every

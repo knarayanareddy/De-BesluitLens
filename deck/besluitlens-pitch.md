@@ -202,7 +202,7 @@ uitkomst, bij de chat, bij de eigenaarscheck.
 
 **Wel gedaan en gemeten**: export van een provenance-spoor per casus als JSON met
 content-hash (`/api/trace/[slug]`), before/after van één registergat (W6),
-596 gedrags-/contracttests plus 1771 gegenereerde integriteitscontroles, 73
+624 gedrags-/contracttests plus 1771 gegenereerde integriteitscontroles, 75
 browsertests zonder sleutels, 7 met alle providers gemockt, build
 zonder secrets, automatische QA (toetsenbord, print, Engelse pagina's). CI draait typecheck, lint, tests, build en beide browsersuites bij elke push.
 
