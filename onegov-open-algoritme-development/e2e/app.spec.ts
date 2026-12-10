@@ -176,7 +176,7 @@ test("role switching: resident → reviewer → algorithm owner", async ({ page 
   await page.getByRole("link", { name: "Algorithm owner", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/en/owner\\?case=${CASE}`));
 
-  await page.getByRole("link", { name: "Resident", exact: true }).click();
+  await page.getByRole("link", { name: "Citizen", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/en/case/${CASE}`));
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });

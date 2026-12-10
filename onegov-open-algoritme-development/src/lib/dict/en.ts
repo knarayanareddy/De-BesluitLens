@@ -119,7 +119,7 @@ export const en: Dict = {
   meta: {
     title: "BesluitLens — an explanation for an algorithmic outcome",
     description:
-      "A prototype with fictional data: an understandable, checkable explanation of the role of a public algorithm (gezag in the BRP API), with workspaces for the resident, reviewer and algorithm owner.",
+      "A prototype with fictional data: an understandable, checkable explanation of the role of a public algorithm (gezag in the BRP API), with workspaces for the citizen, reviewer and algorithm owner.",
   },
   common: {
     skip: "Skip to content",
@@ -156,7 +156,7 @@ export const en: Dict = {
     roleSwitch: "Workspace",
     nav: { home: "Start", platform: "Platform", library: "Test cases", compare: "Compare" },
     roles: {
-      resident: "Resident",
+      resident: "Citizen",
       reviewer: "Reviewer",
       owner: "Algorithm owner",
     },
@@ -219,7 +219,7 @@ export const en: Dict = {
     kicker: "Prototype · OneGov #3 · Open Algoritme",
     title: "Did you receive a letter about a decision?",
     lede: "This demo uses a fictional example. It shows what the outcome means, why it comes out that way, what is not known, and what you can do.",
-    ctaPrimary: "See the example as a resident",
+    ctaPrimary: "See the example as a citizen",
     ctaSecondary: "See the Zorgtoeslag example",
     limitsLink: "Where are the limits?",
     orgTitle: "For organisations and reviewers",
@@ -241,15 +241,15 @@ export const en: Dict = {
     ],
     casesTitle: "Choose a case",
     casesLede: "Each of these cases comes from RvIG's test cases. They revolve around the same question: what does the outcome mean, and what can not be concluded from it?",
-    openCase: "Open as resident",
+    openCase: "Open as citizen",
     openReview: "Open for review",
     sourceCase: "Test case",
     compareCta: "Compare two test cases",
     compareLede: "Put two existing examples side by side — without pretending that anything was run through.",
     rolesTitle: "Three workspaces, one evidence package",
-    rolesLede: "Resident, reviewer and owner see the same, versioned package. Only the questions differ.",
+    rolesLede: "Citizen, reviewer and owner see the same, versioned package. Only the questions differ.",
     roleCards: [
-      { role: "Resident", text: "Overview → why → sources. With uncertainty kept in, and a guided route when something is wrong." },
+      { role: "Citizen", text: "Overview → why → sources. With uncertainty kept in, and a guided route when something is wrong." },
       { role: "Reviewer", text: "Every claim with its evidence, source type, missing information and contradictions. Local demo actions." },
       { role: "Algorithm owner", text: "The starter's registration check, with presence checks kept apart from substantive assessment." },
     ],
@@ -550,7 +550,7 @@ export const en: Dict = {
         "Not a register check: that is a separate screen with its own findings.",
       ],
       note: "This still holds when AI is switched on: an AI answer is not checked and can be wrong.",
-      scope: "The assistant only sees what is on this page. The reviewer's notes are not available to a resident.",
+      scope: "The assistant only sees what is on this page. The reviewer's notes are not available to a citizen.",
       line: "This assistant gives no information about your own application or file and no legal advice; only the decision itself is binding.",
     },
     ai: {
@@ -574,7 +574,7 @@ export const en: Dict = {
       cites: "Source:",
     },
     modeBadge: {
-      resident: "Mode: Resident",
+      resident: "Mode: Citizen",
       reviewer: "Mode: Reviewer (case handler/expert)",
     },
     reviewerSuggested: [
@@ -730,7 +730,7 @@ export const en: Dict = {
     disclaimer: "These are two separate examples. We did not change data and did not run the RvIG algorithm. This is not a calculation of what would happen in your situation.",
     pickA: "Example A",
     pickB: "Example B",
-    open: "Open as resident",
+    open: "Open as citizen",
     same: "Pick two different examples.",
     rows: {
       headline: "Title",
@@ -757,7 +757,7 @@ export const en: Dict = {
   },
   timeline: {
     title: "Data-processing timeline",
-    lede: "This is how a resident might see what happened with data. All events below are simulated.",
+    lede: "This is how a citizen might see what happened with data. All events below are simulated.",
     banner: "Simulated — no organisation's log was accessed",
     stateLabel: "Demo: choose a situation",
     stateHint: "In a real connection these five situations can occur. They mean different things.",
@@ -804,7 +804,7 @@ export const en: Dict = {
         title: "Ask a person to look again",
         short: "I want a caseworker to look at the outcome and the data again.",
         fits: "May fit if you think the outcome does not match your situation, even if you do not yet know exactly which data item is wrong.",
-        who: "According to the register text, the user organisation decides and can depart from the answer or report doubts to the Rijksdienst voor Identiteitsgegevens (RvIG). That route is described for organisations, not residents: you can, however, ask the organisation to look again.",
+        who: "According to the register text, the user organisation decides and can depart from the answer or report doubts to the Rijksdienst voor Identiteitsgegevens (RvIG). That route is described for organisations, not citizens: you can, however, ask the organisation to look again.",
         note: "A request for human review is not a formal objection.",
       },
       objection: {
@@ -880,7 +880,7 @@ export const en: Dict = {
   review: {
     kicker: "Reviewer workspace",
     title: "Review of the evidence package",
-    lede: "The same package as the resident view. Every claim with its evidence, source type, missing information and limitations.",
+    lede: "The same package as the citizen view. Every claim with its evidence, source type, missing information and limitations.",
     demoActivity: "DEMO ACTIVITY — no real reviewer, validation or approval",
     claims: "Claims",
     detail: "Detail",
@@ -895,7 +895,7 @@ export const en: Dict = {
     status: "Status (local)",
     actions: "Demo actions",
     actionsHint: "These actions only change what you see in your browser. They are recorded nowhere and come from nobody.",
-    act: { flag: "Flag as unclear for resident", check: "Mark as looked at (demo)", domain: "Flag: domain/legal review needed", reset: "Reset" },
+    act: { flag: "Flag as unclear for citizen", check: "Mark as looked at (demo)", domain: "Flag: domain/legal review needed", reset: "Reset" },
     note: "Note (stays local)",
     notePlaceholder: "Optional",
     add: "Record as demo activity",
@@ -910,7 +910,7 @@ export const en: Dict = {
     factsNotice: "Data (stated in the fictional notice)",
     graph: "How claims rest on sources",
     graphHint: "Each line is a link of a given type. Dashed lines point to something that is not available.",
-    openResident: "Open in resident view",
+    openResident: "Open in citizen view",
     openOwner: "Open register check",
   },
   owner: {
@@ -944,12 +944,12 @@ export const en: Dict = {
       title: "One gap, before and after",
       kicker: "Illustration",
       lede:
-        "What a resident reads now about objection and correction, and what would stand there if the register field objection_procedure were filled. Everything here is an illustration — not the owner's text, no proposal for a time limit, and nothing is sent.",
+        "What a citizen reads now about objection and correction, and what would stand there if the register field objection_procedure were filled. Everything here is an illustration — not the owner's text, no proposal for a time limit, and nothing is sent.",
       toggle: "Show it as if the field were filled",
       toggleOff: "Back to the current situation",
       offHint: "Not shown yet. Switch the illustration on to see what would stand here.",
-      beforeLabel: "What the resident reads now",
-      afterLabel: "What the resident would read",
+      beforeLabel: "What the citizen reads now",
+      afterLabel: "What the citizen would read",
       skeletonTitle: "What the field would have to contain",
       skeletonLede:
         "Four questions the field must answer. We do not answer them: whoever answers them writes the text.",
@@ -959,7 +959,7 @@ export const en: Dict = {
     },
     whatIfTitle: "What-if: suppose the owner adds this",
     whatIfLede: "A simulation in your browser. The real registration does not change.",
-    whatIfObjection: "Add a route for residents (objection_procedure)",
+    whatIfObjection: "Add a route for citizens (objection_procedure)",
     whatIfDecisions: "Name the decisions that use the outcome (decision_making_process)",
     whatIfReset: "Reset what-if",
     whatIfActive: "What-if active: this is not the real registration",
@@ -994,7 +994,7 @@ export const en: Dict = {
       { name: "Generator", items: "scripts/generate-data.py executes the starter's Python tooling and writes repeatable JSON" },
       { name: "Adapters", items: "Starter test cases (fixture) · Synthetic timeline · Registration check (TS port) · Unavailable: execution, RegelRecht" },
       { name: "Evidence package 1.0.0", items: "Claims · facts · rules · sources · events · tensions · limitations · capabilities" },
-      { name: "Workspaces (NL/EN)", items: "Resident · Reviewer · Algorithm owner — plus JSON export and local drafts" },
+      { name: "Workspaces (NL/EN)", items: "Citizen · Reviewer · Algorithm owner — plus JSON export and local drafts" },
     ],
     statusTitle: "Status matrix",
     statusLede: "What works, what is simulated, what is unavailable or future.",
@@ -1005,7 +1005,7 @@ export const en: Dict = {
     schemaText: "Version 1.0.0. Types are in src/lib/evidence/types.ts. Every package can be fetched as JSON per case:",
     exampleLink: "Open example (JSON)",
     embedTitle: "Later: embeddable decision panel",
-    embedText: "A web component that requests a case's package and shows the resident view inside an existing service (for example next to a decision in a portal). Not built. The route /api/evidence/[case] and the schema are the first building blocks.",
+    embedText: "A web component that requests a case's package and shows the citizen view inside an existing service (for example next to a decision in a portal). Not built. The route /api/evidence/[case] and the schema are the first building blocks.",
     embedSnippet: "<!-- DESIGN, not built -->\n<besluit-lens-panel\n  case-id=\"…\"\n  evidence-src=\"https://…/api/evidence/…\"\n  lang=\"en\">\n</besluit-lens-panel>",
     ldvTitle: "Later: LDV-style integration",
     ldvText: "A real timeline could read events from a Logboek Dataverwerkingen, through a read extension, distinguishing ‘no events’, ‘not connected’, ‘temporarily unavailable’ and ‘unknown’ — the four states the demo already shows. There is no connection, no conformance claim and no validation against a standard. A log never proves that a rule was applied.",
@@ -1030,7 +1030,7 @@ export const en: Dict = {
     ],
     legalNoClaimTitle: "What this page does not say",
     legalNoClaim:
-      "No legal review, no statement of conformity and no advice. The text does not say that a statement of reasons satisfies articles 3:46 or 3:47 Awb; it shows the questions behind them and where a resident finds the answer. The placement — with the decision itself, not only in the objection phase — is an assumption not yet confirmed with the client.",
+      "No legal review, no statement of conformity and no advice. The text does not say that a statement of reasons satisfies articles 3:46 or 3:47 Awb; it shows the questions behind them and where a citizen finds the answer. The placement — with the decision itself, not only in the objection phase — is an assumption not yet confirmed with the client.",
     traceTitle: "Where the sentence comes from, and the audit contract",
     traceLede:
       "Every explanation has seven steps, and every step says where it comes from. Alongside it, this page states what a real execution trace would have to contain — and which of that exists in this demonstration.",
@@ -1182,7 +1182,7 @@ export const en: Dict = {
     privacyBody:
       "By default this website sends nothing to a server: your work is kept in your browser's local storage and stays on this device. The optional cloud features below send something only when you use them and agree:",
     privacyItems: [
-      "The draft of the resident letter (the wizard).",
+      "The draft of the citizen letter (the wizard).",
       "The log of review actions.",
       "Your judgements about evidence rules.",
     ],

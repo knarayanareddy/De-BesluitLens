@@ -31,7 +31,7 @@ function render(role: "resident" | "reviewer", lang: Lang): string {
 
 describe("assistant mode badge", () => {
   const cases = [
-    { lang: "en" as const, resident: "Mode: Resident", reviewer: "Mode: Reviewer (case handler/expert)" },
+    { lang: "en" as const, resident: "Mode: Citizen", reviewer: "Mode: Reviewer (case handler/expert)" },
     { lang: "nl" as const, resident: "Modus: Inwoner", reviewer: "Modus: Beoordelaar (behandelaar/expert)" },
   ];
 
