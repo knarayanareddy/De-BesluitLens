@@ -13,6 +13,7 @@
  * dialog open/close, but never persisted.
  */
 import type { AnswerAction, AnswerStatus, ResolvedEvidence } from "./answers";
+import type { ChecklistItem } from "./reviewer-mode";
 
 export interface CompanionTurn {
   id: number;
@@ -29,6 +30,10 @@ export interface CompanionTurn {
   pkgSlug: string;
   /** Optional scope label, e.g. a comparison part ("Deel A"). */
   scopeLabel?: string;
+  /** Reviewer scope: the deterministic checklist (no AI key, or AI failed). */
+  checklist?: ChecklistItem[];
+  /** Reviewer scope: an AI suggestion for the expert (validated against the package). */
+  reviewer?: boolean;
 }
 
 const EMPTY: CompanionTurn[] = [];

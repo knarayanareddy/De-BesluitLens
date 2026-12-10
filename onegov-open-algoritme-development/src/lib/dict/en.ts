@@ -564,6 +564,15 @@ export const en: Dict = {
       note: "AI answers are not curated. They invent no sources, decisions or deadlines and replace no legal advice.",
       sendNote: "With AI switched on, your question goes to the configured provider; by default it does not.",
     },
+    reviewer: {
+      label: "Reviewer assistant (for case handlers and experts)",
+      note: "This assistant sees the full evidence package, including the tensions for reviewers. Answers are suggestions; the assessment stays with you.",
+      checklistChip: "Checklist (no AI key; built from the package)",
+      checklistLede: "This checklist is built from the evidence package. Each item names the claim, fact or source id it comes from. No AI answer was used.",
+      suggestionChip: "Suggestion for the expert (AI, still to decide)",
+      empty: "The package names no open points here.",
+      cites: "Source:",
+    },
     speech: {
       btn: "Dictate (experimental)",
       unavailable: "Speech input is not available in this browser. Type your question instead.",

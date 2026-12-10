@@ -35,6 +35,7 @@ import {
 } from "@/lib/companion/answers";
 import { handoffCard } from "@/lib/companion/handoff-router";
 import { routeQuestion } from "@/lib/companion/route";
+import { buildReviewerChecklist, isReviewerImprovementQuestion } from "@/lib/companion/reviewer-mode";
 import { LinkedText } from "@/components/LinkedText";
 import { getRecognitionCtor, speechLang, type RecognitionCtor } from "@/lib/speech";
 import { resolveTarget } from "@/lib/evidence/labels";
@@ -197,6 +198,32 @@ export function CompanionPanel({
     // Identifier-looking input and hand-offs (own case, legal advice, distress,
     // out of scope) are answered locally, always — nothing is sent to a provider.
     const localOnly = local.route !== "answer" && local.route !== "no_match";
+    // Reviewer scope: "what more / how to improve / what is missing". Without
+    // AI the answer is the checklist built from the package; with AI on it is
+    // a grounded suggestion (same consent gate), and the checklist is the fallback.
+    const reviewerAsk = role === "reviewer" && !localOnly && isReviewerImprovementQuestion(question);
+    const checklistTurn = (aiFailed: boolean): Turn => {
+      const items = buildReviewerChecklist(grounded, lang);
+      return {
+        id: nextTurnId(),
+        question,
+        mode: "curated",
+        status: "answered",
+        chip: "curated",
+        answer: items.length > 0 ? c.reviewer.checklistLede : c.reviewer.empty,
+        evidence: { claimIds: [], sourceIds: [] },
+        actions: [{ kind: "open_evidence" }, { kind: "help" }],
+        showScope: false,
+        aiFailed,
+        pkgSlug: grounded.slug,
+        scopeLabel,
+        checklist: items,
+      };
+    };
+    if (reviewerAsk && (!cloud.chat || !aiOn)) {
+      appendTurn(requestKey, checklistTurn(false));
+      return;
+    }
     if (localOnly || !cloud.chat || !aiOn) {
       appendTurn(requestKey, {
         ...toTurn(local.card, local.answer, resolveEvidence(local.card, grounded), "curated", grounded, scopeLabel),
@@ -210,7 +237,7 @@ export function CompanionPanel({
       const res = await fetch("/api/companion/ai", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ slug: grounded.slug, lang, question, role }),
+        body: JSON.stringify({ slug: grounded.slug, lang, question, role, view: role }),
       });
       if (res.status === 400) {
         // Server-side identifier refusal (belt and braces): local privacy card.
@@ -252,18 +279,20 @@ export function CompanionPanel({
             showScope: false,
             pkgSlug: grounded.slug,
             scopeLabel,
+            ...(reviewerAsk ? { reviewer: true } : {}),
           });
           return;
         }
       }
       // Any other status (unavailable / fallback / network / rate limit):
-      // curated answer — never an unsourced pass.
-      appendTurn(requestKey, {
+      // curated answer — never an unsourced pass. Reviewer questions fall
+      // back to the checklist instead of the curated no-match card.
+      appendTurn(requestKey, reviewerAsk ? checklistTurn(true) : {
         ...toTurn(local.card, local.answer, resolveEvidence(local.card, grounded), "curated", grounded, scopeLabel, true),
         question,
       });
     } catch {
-      appendTurn(requestKey, {
+      appendTurn(requestKey, reviewerAsk ? checklistTurn(true) : {
         ...toTurn(local.card, local.answer, resolveEvidence(local.card, grounded), "curated", grounded, scopeLabel, true),
         question,
       });
@@ -637,6 +666,14 @@ export function CompanionPanel({
           </span>
         </p>
       )}
+      {role === "reviewer" && (
+        <p className="small">
+          <span className="chip" data-tone="warn">
+            {c.reviewer.label}
+          </span>{" "}
+          {c.reviewer.note}
+        </p>
+      )}
       <p className="measure">{c.lede}</p>
 
       <div className="companion-suggested">
@@ -676,7 +713,13 @@ export function CompanionPanel({
                   className="chip"
                   data-tone={turn.mode === "ai" ? "warn" : turn.chip === "privacy" ? "warn" : "ok"}
                 >
-                  {turn.mode === "ai" ? c.ai.label : turn.chip === "privacy" ? c.mode.privacy : turn.chip === "handoff" ? c.mode.handoff : turn.chip === "none" ? c.mode.fallback : c.mode.curated}
+                  {turn.mode === "ai"
+                    ? turn.reviewer
+                      ? c.reviewer.suggestionChip
+                      : c.ai.label
+                    : turn.checklist
+                      ? c.reviewer.checklistChip
+                      : turn.chip === "privacy" ? c.mode.privacy : turn.chip === "handoff" ? c.mode.handoff : turn.chip === "none" ? c.mode.fallback : c.mode.curated}
                 </span>
                 <span className="chip" data-tone={turn.status === "answered" ? "ok" : "warn"}>
                   {c.status[turn.status]}
@@ -688,8 +731,24 @@ export function CompanionPanel({
                 <LinkedText text={turn.answer} />
               </p>
 
-              <p className="kicker">{c.basedOn}</p>
-              <EvidenceList evidence={turn.evidence} pkg={turnPkg} lang={lang} empty={c.noEvidence} />
+              {turn.checklist && (
+                <ol className="small scope-list" aria-label={c.reviewer.checklistChip}>
+                  {turn.checklist.map((item) => (
+                    <li key={item.id}>
+                      {item.text}{" "}
+                      <span className="text-ink-3">
+                        {c.reviewer.cites} {item.cites.join(", ")}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {!turn.checklist && (
+                <>
+                  <p className="kicker">{c.basedOn}</p>
+                  <EvidenceList evidence={turn.evidence} pkg={turnPkg} lang={lang} empty={c.noEvidence} />
+                </>
+              )}
               {turn.showScope && (
                 <>
                   <p className="kicker">{c.unknowns}</p>
