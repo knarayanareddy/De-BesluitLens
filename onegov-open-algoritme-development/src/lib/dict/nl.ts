@@ -628,6 +628,7 @@ export const nl = {
   ask: {
     kicker: "Vraag het BesluitLens",
     launcher: "Vraag het BesluitLens",
+    launcherReviewer: "Vraag de beoordelaarsassistent",
     dialogTitle: "Vragen aan BesluitLens",
     close: "Sluiten",
     context: {
