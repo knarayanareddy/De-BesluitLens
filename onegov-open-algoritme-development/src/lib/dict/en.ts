@@ -629,6 +629,7 @@ export const en: Dict = {
   ask: {
     kicker: "Ask BesluitLens",
     launcher: "Ask BesluitLens",
+    launcherReviewer: "Ask the reviewer assistant",
     dialogTitle: "Questions for BesluitLens",
     close: "Close",
     context: {

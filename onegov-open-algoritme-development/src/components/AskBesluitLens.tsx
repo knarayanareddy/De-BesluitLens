@@ -42,6 +42,18 @@ export function AskBesluitLens({ lang, t, cloud }: { lang: Lang; t: Dict; cloud:
   const ctx = deriveCompanionContext(pathname, search);
   const a = t.ask;
 
+  // On the reviewer workspace the launcher leads to the embedded reviewer
+  // assistant (role="reviewer", input #reviewer-companion-input) instead of
+  // opening the resident-scope dialog.
+  const isReviewerPage = /^\/(?:nl|en)\/review\/[^/]+/.test(pathname);
+  const focusReviewerAssistant = () => {
+    const input = document.getElementById("reviewer-companion-input");
+    if (!input) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    input.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    input.focus({ preventScroll: true });
+  };
+
   // Open state is keyed to the pathname: navigating closes the dialog
   // without an effect (no setState-in-effect), while the store keeps the
   // conversation for when the user returns to the same context.
@@ -253,9 +265,12 @@ export function AskBesluitLens({ lang, t, cloud }: { lang: Lang; t: Dict; cloud:
         ref={launcherRef}
         type="button"
         className="ask-launcher no-print"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        onClick={() => setOpenedAt(pathname)}
+        aria-haspopup={isReviewerPage ? undefined : "dialog"}
+        aria-expanded={isReviewerPage ? undefined : open}
+        onClick={() => {
+          if (isReviewerPage) focusReviewerAssistant();
+          else setOpenedAt(pathname);
+        }}
       >
         <svg className="ask-launcher-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" focusable="false">
           <path
@@ -266,7 +281,7 @@ export function AskBesluitLens({ lang, t, cloud }: { lang: Lang; t: Dict; cloud:
             strokeLinejoin="round"
           />
         </svg>
-        <span className="ask-launcher-label">{a.launcher}</span>
+        <span className="ask-launcher-label">{isReviewerPage ? a.launcherReviewer : a.launcher}</span>
       </button>
 
       {open && (

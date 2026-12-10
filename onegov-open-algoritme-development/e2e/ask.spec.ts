@@ -26,7 +26,6 @@ test("launcher is reachable on every major NL route with an accurate context chi
     { path: `/nl/case/${CASE}/timeline`, chip: /^Voorbeeld:/ },
     { path: `/nl/case/${CASE}/problem`, chip: /^Voorbeeld:/ },
     { path: `/nl/case/${CASE}/help`, chip: /^Voorbeeld:/ },
-    { path: `/nl/review/${CASE}`, chip: /^Voorbeeld:/ },
     { path: "/nl/compare", chip: /Vergelijking/ },
     { path: "/nl/platform", chip: /Geen voorbeeld gekozen/ },
     { path: "/nl/owner", chip: /Geen voorbeeld gekozen/ },
