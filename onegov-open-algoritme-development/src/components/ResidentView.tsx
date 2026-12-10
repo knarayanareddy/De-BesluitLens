@@ -16,6 +16,7 @@ import { StartBlock } from "./StartBlock";
 import { DutchMark } from "./DutchMark";
 import { DecisionCanvas } from "./DecisionCanvas";
 import { CompanionPanel } from "./CompanionPanel";
+import { Glossary } from "./Glossary";
 
 export type View = ResidentViewId;
 const VIEWS: readonly View[] = RESIDENT_VIEWS;
@@ -205,6 +206,8 @@ export function ResidentView({
           />
         </div>
       </section>
+
+      <Glossary t={t} />
 
       <nav aria-label="Context" className="no-print flex flex-wrap gap-3 border-t border-rule pt-6">
         <Link href={routes.timeline(lang, pkg.slug)} className="btn btn-ghost btn-sm">
@@ -494,6 +497,8 @@ function Why({ pkg, lang, t, onEvidence }: { pkg: EvidencePackage; lang: Lang; t
           />
         </p>
       </section>
+
+      <Glossary t={t} />
 
       <ol className="space-y-0">
         {/* step 1 */}

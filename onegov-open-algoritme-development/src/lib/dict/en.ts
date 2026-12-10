@@ -267,7 +267,7 @@ export const en: Dict = {
     specimenRef: "Reference DEMO-0001",
     specimenTitle: "Notice about your passport application",
     specimenBody:
-      "You applied for a passport for {child}. For a child under 18, consent is needed from everyone who holds gezag. That is why the municipality looks at who that is. Below this letter you can read which data and rules belong with it — and which parts of that are not established.",
+      "You applied for a passport for {child}. For a child under 18, consent is needed from everyone who holds gezag (parental authority). That is why the municipality looks at who that is. Below this letter you can read which data and rules belong with it — and which parts of that are not established.",
     specimenNoDecisionTitle: "No application in this test case",
     specimenNoDecisionBody: "This test case is about an adult and asks over which children that person holds gezag. There is no application and so no letter; you can, however, see how several outcomes are shown side by side.",
     viewsLabel: "Explanation in four parts",
@@ -281,7 +281,7 @@ export const en: Dict = {
       meaningLabel: "What does that mean?",
       toelichtingLabel: "Explanation from the test case",
       indeterminateTitle: "‘Cannot be determined’ does not mean nobody holds gezag",
-      indeterminateText: "It only means the data in the BRP are not enough to say so with certainty. Someone may hold gezag; the algorithm cannot derive it.",
+      indeterminateText: "It only means the data in the Basisregistratie Personen (BRP) are not enough to say so with certainty. Someone may hold gezag; the algorithm cannot derive it.",
       holdersUnknown: "Who that is, is not in the test case. We do not fill in a name.",
       underInvestigation: "A data item that is needed is under investigation; the outcome may still change.",
       roleTitle: "What role does the algorithm play — and what role does it not?",
@@ -353,7 +353,7 @@ export const en: Dict = {
       tensionHint: "This is not a conclusion but a point of attention for a domain expert.",
       toEvidence: "To evidence and sources",
       sourceFileNote: "Original (Dutch, test numbers removed):",
-      factLineRef: "line {line} of RvIG's .feature test file at the pinned version",
+      factLineRef: "line {line} of the .feature test file of the Rijksdienst voor Identiteitsgegevens (RvIG) at the pinned version",
     },
     evidence: {
       title: "Evidence and sources",
@@ -388,7 +388,7 @@ export const en: Dict = {
       exportJson: "Open package as JSON",
       exportDownload: "Download JSON",
       sourceVersionTitle: "Source version",
-      tagsTitle: "RvIG's marking of this test case",
+      tagsTitle: "Marking of this test case by the Rijksdienst voor Identiteitsgegevens (RvIG)",
       tagsText: "RvIG tags this test case {tags}: described intent, not verified behaviour of the API.",
       tagsNone: "This test case has no ‘skip-verify’ or ‘to-do’ marking at RvIG.",
       registerTitle: "The register and this case",
@@ -423,7 +423,7 @@ export const en: Dict = {
         prepare: "Prepare a question",
         help: "Help from a person",
       },
-      boundary: "This is a test example, not a real decision. The RvIG algorithm was not executed.",
+      boundary: "This is a test example, not a real decision. The algorithm of the Rijksdienst voor Identiteitsgegevens (RvIG) was not executed.",
       factsN: "{n} facts stated in the test case",
       unknownsN: "{n} things we do not know",
       listen: "Read aloud",
@@ -445,6 +445,71 @@ export const en: Dict = {
       empty: "This example has no statements to show.",
     },
     links: { timeline: "Data-processing timeline", problem: "Something is wrong", reviewer: "Open in reviewer workspace", help: "Help and next steps" },
+    glossary: {
+      title: "Glossary: terms and abbreviations",
+      lede: "Short explanations in plain language. The links point to the official source.",
+      terms: [
+        {
+          term: "Basisregistratie Personen (BRP)",
+          text: "The Dutch population register: the government's central record of personal data of people who live in the Netherlands, and of people who have left or stay here for less than 4 months.",
+          url: "https://www.rvig.nl/basisregistratie-personen",
+        },
+        {
+          term: "Registratie Niet-Ingezetenen (RNI)",
+          text: "The part of the BRP for people who are registered with the Dutch government but do not live in the Netherlands, for example people who live abroad.",
+          url: "https://www.rvig.nl/registratie-niet-ingezetenen-voor-burgers",
+        },
+        {
+          term: "Rijksdienst voor Identiteitsgegevens (RvIG)",
+          text: "The government agency that is responsible for the BRP and its safe storage and exchange of data. The rules in this example are RvIG's public rules.",
+          url: "https://www.rvig.nl/over-rvig",
+        },
+        {
+          term: "Algemene wet bestuursrecht (Awb)",
+          text: "The General Administrative Law Act: the Dutch law on how government bodies make decisions, give reasons for them and handle objections.",
+          url: "https://wetten.overheid.nl/BWBR0005537/",
+        },
+        {
+          term: "LARS-nummer",
+          text: "The number of an algorithm's entry in the Algoritmeregister. It appears in the web address of that entry, for example 61781447.",
+          url: "https://algoritmes.overheid.nl/nl",
+        },
+        {
+          term: "Algoritmeregister",
+          text: "The public register of algorithms that Dutch government bodies use, with a description of each.",
+          url: "https://algoritmes.overheid.nl/nl",
+        },
+        {
+          term: "Gezag (ouderlijk gezag)",
+          text: "Legal authority over a child: the right and duty to make decisions for the child, for example about school or a passport.",
+          url: "https://www.rechtspraak.nl/onderwerpen/gezag",
+        },
+        {
+          term: "Eenhoofdig ouderlijk gezag (single-parent authority)",
+          text: "One parent alone holds the gezag.",
+          url: "https://www.rechtspraak.nl/onderwerpen/gezag",
+        },
+        {
+          term: "Gezamenlijk ouderlijk gezag (joint parental authority)",
+          text: "Both parents hold the gezag together.",
+          url: "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/ouderlijk-gezag/gezamenlijk-gezag-door-erkenning-vanaf-2023",
+        },
+        {
+          term: "Voogdij (guardianship)",
+          text: "The gezag is held by someone other than a parent, or by an institution.",
+          url: "https://www.rechtspraak.nl/onderwerpen/gezag",
+        },
+        {
+          term: "Gezag niet te bepalen (gezag cannot be determined)",
+          text: "The data do not show who holds the gezag. This does not mean that nobody holds it.",
+        },
+        {
+          term: "Burgerservicenummer (BSN, citizen service number)",
+          text: "The unique number that the BRP links to each person, and by which government bodies recognise you.",
+          url: "https://www.rvig.nl/over-rvig",
+        },
+      ],
+    },
   },
   companion: {
     kicker: "Ask about this example",
@@ -706,7 +771,7 @@ export const en: Dict = {
         title: "Have a data item corrected",
         short: "A data item about you or your child seems wrong.",
         fits: "May fit if you think a data item (for example a date, a relationship or a registration) is wrong.",
-        who: "According to the starter, you can ask the municipality where you are registered to improve the data item in the BRP.",
+        who: "According to the starter, you can ask the municipality where you are registered to improve the data item in the Basisregistratie Personen (BRP).",
         note: "Correcting changes the data item at its source. That is different from disagreeing with a decision.",
       },
       question: {
@@ -720,7 +785,7 @@ export const en: Dict = {
         title: "Ask a person to look again",
         short: "I want a caseworker to look at the outcome and the data again.",
         fits: "May fit if you think the outcome does not match your situation, even if you do not yet know exactly which data item is wrong.",
-        who: "According to the register text, the user organisation decides and can depart from the answer or report doubts to RvIG. That route is described for organisations, not residents: you can, however, ask the organisation to look again.",
+        who: "According to the register text, the user organisation decides and can depart from the answer or report doubts to the Rijksdienst voor Identiteitsgegevens (RvIG). That route is described for organisations, not residents: you can, however, ask the organisation to look again.",
         note: "A request for human review is not a formal objection.",
       },
       objection: {
@@ -728,7 +793,7 @@ export const en: Dict = {
         short: "I disagree with a decision and want to know how objection works.",
         fits: "May fit if there is a real decision you disagree with.",
         who: "A real decision states how, and within what period, you can object. This example has no real decision and therefore sets no period.",
-        note: "The starter's text mentions six weeks, citing article 6:7 Awb. We do not present that as a period that applies to you: read the period in your own decision, and take legal advice if needed. A legal review of this text is still open.",
+        note: "The starter's text mentions six weeks, citing article 6:7 of the General Administrative Law Act (Awb). We do not present that as a period that applies to you: read the period in your own decision, and take legal advice if needed. A legal review of this text is still open.",
       },
     },
     chooseHint: "Not sure? Asking a question or asking a person to look again can always come first.",
