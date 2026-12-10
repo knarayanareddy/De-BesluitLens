@@ -42,6 +42,13 @@
  * it is: a context boundary — a resident-scoped request is never assembled with
  * reviewer-only units (the tensions), and a response that cites one is rejected
  * whole rather than filtered into an unsourced acceptance.
+ *
+ * Reviewer scope (see lib/companion/reviewer-mode.ts): `role: "reviewer"` is
+ * downgraded to "resident" when `view` is present and not "reviewer" (the
+ * resident companion sends view "resident"). The reviewer workspace sends
+ * view "reviewer". Both fields are declared by the client: this is the same
+ * kind of declared scope as before, not authentication.
+ * GET returns the provider kind only ({chat: null | "greenpt" | "custom"}).
  */
 import { buildPackage } from "@/lib/evidence/build";
 import { isLang } from "@/lib/i18n";
@@ -60,6 +67,7 @@ import {
   greenptChat,
 } from "@/lib/companion/cloud";
 import { looksLikeIdentifier } from "@/lib/companion/answers";
+import { buildReviewerAiRequest } from "@/lib/companion/reviewer-mode";
 import { classifyQuestion } from "@/lib/companion/handoff-router";
 import {
   metisFlag,
@@ -80,13 +88,23 @@ function json(body: unknown, status: number): Response {
   return Response.json(body, { status });
 }
 
+/**
+ * Capability only, for the reviewer workspace to show or hide its AI option.
+ * Same information the layout already passes to the resident companion: the
+ * provider kind, never a key.
+ */
+export function GET(): Response {
+  const provider = chatProvider();
+  return json({ chat: provider ? (provider.kind === "greenpt" ? "greenpt" : "custom") : null }, 200);
+}
+
 export async function POST(req: Request): Promise<Response> {
   const provider = chatProvider();
   if (!provider) {
     return json({ mode: "ai", status: "unavailable" }, 503);
   }
 
-  let body: { slug?: unknown; lang?: unknown; question?: unknown; role?: unknown };
+  let body: { slug?: unknown; lang?: unknown; question?: unknown; role?: unknown; view?: unknown };
   try {
     const parsed: unknown = await req.json();
     // `null` or a non-object payload is a bad request, not a crash.
@@ -97,8 +115,13 @@ export async function POST(req: Request): Promise<Response> {
   const lang = typeof body.lang === "string" && isLang(body.lang) ? body.lang : null;
   const slug = typeof body.slug === "string" ? body.slug.slice(0, 200) : "";
   const question = typeof body.question === "string" ? body.question.slice(0, MAX_QUESTION_CHARS + 1) : "";
-  // Unknown values fall back to the narrowest scope, never to the widest.
-  const role: CompanionRole = body.role === "reviewer" ? "reviewer" : "resident";
+  // Unknown values fall back to the narrowest scope, never to the widest. A
+  // role of "reviewer" is downgraded to "resident" when the request declares
+  // any view other than "reviewer" (the resident companion always declares
+  // view "resident"). A bare role "reviewer" with no view keeps the reviewer
+  // scope, as before (see companion-scope.test.ts).
+  const declaredView = body.view === undefined ? "reviewer" : body.view;
+  const role: CompanionRole = body.role === "reviewer" && declaredView === "reviewer" ? "reviewer" : "resident";
   if (!lang || !question.trim()) return json({ status: "bad_request" }, 400);
   if (question.length > MAX_QUESTION_CHARS) return json({ status: "question_too_long" }, 400);
   // Privacy: refuse obvious identifiers before anything leaves this server.
@@ -133,7 +156,8 @@ export async function POST(req: Request): Promise<Response> {
   if (!askLimiter(client)) return json({ status: "rate_limited" }, 429);
   if (!daily.ai("global")) return json({ status: "rate_limited", scope: "daily" }, 429);
 
-  const { system, user, model, allowedClaimIds } = buildAiRequest(pkg, question, lang, role);
+  const { system, user, allowedClaimIds } =
+    role === "reviewer" ? buildReviewerAiRequest(pkg, question, lang) : buildAiRequest(pkg, question, lang, "resident");
   try {
     let data: unknown;
     if (provider.kind === "greenpt") {

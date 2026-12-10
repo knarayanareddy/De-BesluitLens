@@ -498,6 +498,15 @@ export const nl = {
         "AI-antwoorden zijn niet gecontroleerd en kunnen fout zijn, ook over bronnen, regels of termijnen. Controleer ze in de bronnen. Ze vervangen geen juridisch advies.",
       sendNote: "Bij ingeschakelde AI gaat uw vraag naar de geconfigureerde provider; standaard gebeurt dat niet.",
     },
+    reviewer: {
+      label: "Beoordelaarsassistent (voor behandelaars en experts)",
+      note: "Deze assistent ziet het volledige bewijspakket, inclusief de tegenstrijdigheden voor beoordelaars. Antwoorden zijn suggesties; de beoordeling blijft bij u.",
+      checklistChip: "Checklist (geen AI-sleutel; opgebouwd uit het pakket)",
+      checklistLede: "Deze controlelijst is opgebouwd uit het bewijspakket. Elk punt noemt het claim-, feit- of bron-id waaruit het komt. Er is geen AI-antwoord gebruikt.",
+      suggestionChip: "Suggestie voor de expert (AI, nog te beslissen)",
+      empty: "Het pakket geeft hier geen open punten aan.",
+      cites: "Bron:",
+    },
     speech: {
       btn: "Spreken (experimenteel)",
       unavailable: "Spraaknotatie is niet beschikbaar in deze browser. Typ uw vraag in plaats daarvan.",

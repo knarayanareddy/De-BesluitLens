@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { Dict } from "@/lib/dict/nl";
 import type { Claim, EvidencePackage, Lang, ReviewStatus, SourceKind } from "@/lib/evidence/types";
@@ -10,6 +10,8 @@ import { useHydrated } from "@/lib/hydration";
 import { routes } from "@/lib/i18n";
 import { BasisChip, DemoChip, KindChip, ReviewChip } from "./Chips";
 import { DutchMark } from "./DutchMark";
+import { CompanionPanel } from "./CompanionPanel";
+import type { CloudFlags } from "./ResidentView";
 
 type Action = "flag" | "check" | "domain" | "reset";
 interface Entry {
@@ -45,6 +47,21 @@ function ReviewerViewInner({ pkg, lang, t, initialSaved }: { pkg: EvidencePackag
   const [log, setLog] = useState<Entry[]>(initialSaved?.log ?? []);
   const [note, setNote] = useState("");
   const [announce, setAnnounce] = useState("");
+  // Reviewer assistant: only whether a provider is configured (never a key),
+  // read from the same route the questions go to. No provider = checklist.
+  const [cloud, setCloud] = useState<CloudFlags>({ chat: null, stt: null, tts: false });
+  useEffect(() => {
+    let live = true;
+    fetch("/api/companion/ai")
+      .then((res) => (res.ok ? (res.json() as Promise<{ chat?: CloudFlags["chat"] }>) : null))
+      .then((data) => {
+        if (live && data) setCloud((prev) => ({ ...prev, chat: data.chat ?? null }));
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, []);
 
   const persist = (st: Record<string, ReviewStatus>, lg: Entry[]) => saveLocal(key, { status: st, log: lg } satisfies Saved);
 
@@ -412,6 +429,18 @@ function ReviewerViewInner({ pkg, lang, t, initialSaved }: { pkg: EvidencePackag
         )}
         <p className="text-sm text-ink-3">{t.common.localOnly}</p>
       </section>
+
+      <div className="no-print">
+        <CompanionPanel
+          pkg={pkg}
+          lang={lang}
+          t={t}
+          cloud={cloud}
+          contextKey={JSON.stringify([lang, "reviewer", pkg.slug])}
+          idPrefix="reviewer-companion"
+          role="reviewer"
+        />
+      </div>
 
       <nav className="no-print flex flex-wrap gap-3 border-t border-rule pt-6">
         <Link href={routes.resident(lang, pkg.slug)} className="btn btn-ghost btn-sm">
