@@ -55,6 +55,11 @@ const IMPROVE_CUES = [
   "else",
   "gap",
   "gaps",
+  // reviewer suggested questions: unverified facts, and reason vs. facts tension
+  "geverifieerd",
+  "unverified",
+  "tegen",
+  "disagree",
 ];
 
 /**

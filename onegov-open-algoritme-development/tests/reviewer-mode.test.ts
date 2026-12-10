@@ -8,6 +8,7 @@ import {
 } from "@/lib/companion/reviewer-mode";
 import { routeQuestion } from "@/lib/companion/route";
 import { buildPackage, curatedSlugs } from "@/lib/evidence/build";
+import { getDict } from "@/lib/i18n";
 
 const MEES = "gezag-niet-te-bepalen";
 const pkg = buildPackage(MEES)!;
@@ -39,6 +40,16 @@ describe("intent", () => {
     expect(isReviewerImprovementQuestion(QUESTION_EN)).toBe(true);
     expect(isReviewerImprovementQuestion("How can this explanation be improved?")).toBe(true);
     expect(isReviewerImprovementQuestion("Wat ontbreekt er nog?")).toBe(true);
+  });
+
+  it("each reviewer suggested question (EN and NL) routes to the checklist without a key", () => {
+    for (const lang of ["en", "nl"] as const) {
+      for (const question of getDict(lang).companion.reviewerSuggested) {
+        expect(isReviewerImprovementQuestion(question), question).toBe(true);
+        // the panel only takes the checklist path when the curated router would not hand the question off
+        expect(["answer", "no_match"], question).toContain(routeQuestion(pkg, question, lang).route);
+      }
+    }
   });
 
   it("does not treat ordinary questions as improvement questions", () => {
