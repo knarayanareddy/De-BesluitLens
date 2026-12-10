@@ -12,6 +12,7 @@ import { fmt, routes } from "@/lib/i18n";
 import { dutchRuleQuoted } from "@/lib/evidence/reason";
 import { DutchMark } from "./DutchMark";
 import { ReadAloud } from "./ReadAloud";
+import { nextStepsFor } from "@/lib/next-steps";
 
 export function StartBlock({
   pkg,
@@ -33,6 +34,29 @@ export function StartBlock({
   //   4 what can you do
   const outcome = pkg.outcomes[0]?.statement[lang] ?? pkg.summary[lang];
   const outcomeDutch = pkg.outcomes[0]?.term.nl;
+  const steps = nextStepsFor(pkg.domain, lang);
+  const nextText = steps ? (
+    <>
+      <ol className="mt-2 list-decimal space-y-2 pl-5" data-testid="next-steps">
+        {steps.steps.map((step) => (
+          <li key={step.text}>
+            {step.text}
+            {step.href && (
+              <>
+                {" "}
+                <a className="font-semibold" href={step.href} target="_blank" rel="noopener noreferrer">
+                  {lang === "en" ? "Official source" : "Officiële bron"}
+                </a>
+              </>
+            )}
+          </li>
+        ))}
+      </ol>
+      <p className="mt-2">{steps.closing}</p>
+    </>
+  ) : (
+    s.next.text
+  );
   const cards = [
     { title: s.say.title, text: <DutchMark text={outcome} lang={lang} dutch={[outcomeDutch]} /> },
     {
@@ -46,7 +70,7 @@ export function StartBlock({
       ),
     },
     { title: s.unknown.title, text: pkg.unknowns[0]?.[lang] ?? s.unknown.fallback },
-    { title: s.next.title, text: s.next.text },
+    { title: s.next.title, text: nextText },
   ];
   const readText = `${pkg.summary[lang]} ${s.boundary}`;
 
@@ -74,7 +98,7 @@ export function StartBlock({
               {i + 1}
             </p>
             <h3 className="start-card-title">{card.title}</h3>
-            <p className="small">{card.text}</p>
+            <div className="small">{card.text}</div>
           </li>
         ))}
       </ol>
