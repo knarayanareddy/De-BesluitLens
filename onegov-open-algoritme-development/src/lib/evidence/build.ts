@@ -12,6 +12,7 @@ import {
   EN_IN_ONDERZOEK,
   EN_TOELICHTING,
   OUTCOME_EN,
+  TOELICHTING_CONFLICT,
   TOELICHTING_EN,
   fill,
   joinNames,
@@ -191,6 +192,8 @@ export function toelichtingEn(nl: string): { text: string; translated: boolean }
 }
 export function toelichtingSentence(o: OutcomeItem, lang: "nl" | "en"): string | null {
   if (!o.explanationNl) return null;
+  const conflict = TOELICHTING_CONFLICT[o.explanationNl];
+  if (conflict) return conflict[lang];
   if (lang === "nl") return fill(T.toelichting, { toelichting: o.explanationNl });
   return fill(EN_TOELICHTING, { toelichting: toelichtingEn(o.explanationNl).text });
 }

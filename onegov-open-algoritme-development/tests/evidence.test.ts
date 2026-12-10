@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { SCENARIOS, buildPackage, curatedSlugs, listLibrary, scenarioIdForSlug, scenarioSlug, slugForScenarioId } from "@/lib/evidence/build";
+import { SCENARIOS, buildPackage, curatedSlugs, listLibrary, scenarioIdForSlug, scenarioSlug, slugForScenarioId, toelichtingSentence } from "@/lib/evidence/build";
 import { CURATED, CAPABILITIES } from "@/lib/evidence/content";
 import { resolveTarget } from "@/lib/evidence/labels";
 import type { EvidencePackage, SourceKind } from "@/lib/evidence/types";
@@ -102,6 +102,27 @@ describe("indeterminate and unknown-holder handling", () => {
     const claim = ntb.claims.find((c) => c.type === "tension")!;
     expect(claim.links.every((l) => l.type === "contradicts")).toBe(true);
     expect(claim.basis).toBe("not_established");
+  });
+  it("labels the Mees explanation as what the test case says, and says the facts point the other way", () => {
+    const nl = toelichtingSentence(ntb.outcomes[0], "nl")!;
+    const en = toelichtingSentence(ntb.outcomes[0], "en")!;
+    expect(nl).toMatch(/^Het testgeval geeft deze reden: de minderjarige woont niet in Nederland\./);
+    expect(nl).toMatch(/in Nederland geboren, niet geëmigreerd/);
+    expect(nl).toMatch(/zeggen het tegenovergestelde/);
+    expect(nl).toMatch(/gemeente zou moeten nagaan waar het kind woont/);
+    expect(en).toMatch(/^The test case gives this reason: the minor does not live in the Netherlands\./);
+    expect(en).toMatch(/born in the Netherlands, has not emigrated/);
+    expect(en).toMatch(/say the opposite/);
+    expect(en).toMatch(/municipality would have to check where the child lives/);
+    expect(en).not.toMatch(/The gezag determination gives this explanation/);
+  });
+  it("states in the unknowns that where the child lives is not established and must be checked by the municipality", () => {
+    const u = ntb.unknowns.find((x) => /Where the child lives|Waar het kind woont/.test(x.en))!;
+    expect(u).toBeDefined();
+    expect(u.en).toBe("Where the child lives is not established: the test case gives a reason that the stated facts contradict. The municipality would have to check it.");
+    expect(u.nl).toMatch(/Waar het kind woont is niet vastgesteld/);
+    expect(u.nl).toMatch(/gemeente zou dat moeten nagaan/);
+    expect(u.en).not.toMatch(/not stated as a fact/);
   });
   it("does not invent a guardian's name for a guardianship case", () => {
     const g = buildPackage("voogdij-derde")!;

@@ -83,6 +83,18 @@ export const TOELICHTING_EN: Record<string, string> = {
     "Gezag cannot be determined because the minor does not live in the Netherlands.",
 };
 
+/**
+ * Full explanation sentences for test-case explanations that point the other way from facts stated
+ * in the same case. Shown instead of the generic sentence: the explanation is labelled as what the
+ * test case says, not as a fact about the person. Keyed by the Dutch toelichting text.
+ */
+export const TOELICHTING_CONFLICT: Record<string, L10n> = {
+  "Gezag kan niet worden bepaald omdat minderjarige niet in Nederland woont.": {
+    nl: "Het testgeval geeft deze reden: de minderjarige woont niet in Nederland. De feiten in hetzelfde testgeval zeggen het tegenovergestelde (in Nederland geboren, niet geëmigreerd). Deze pagina kan dat niet vaststellen; de gemeente zou moeten nagaan waar het kind woont.",
+    en: "The test case gives this reason: the minor does not live in the Netherlands. The facts stated in the same case say the opposite (born in the Netherlands, has not emigrated). The page cannot settle this; the municipality would have to check where the child lives.",
+  },
+};
+
 export function joinNames(names: string[], lang: "nl" | "en"): string {
   const and = lang === "nl" ? "en" : "and";
   if (names.length <= 1) return names.join("");
@@ -185,8 +197,8 @@ export const CURATED: CuratedCase[] = [
     ruleGlossEn: "A person registered in the RNI gets ‘gezag cannot be determined’ when their age is below 18.",
     unknowns: [
       {
-        nl: "Waar het kind woont staat niet als gegeven in het testgeval; alleen de inschrijving in de RNI en de toelichting van de uitkomst.",
-        en: "Where the child lives is not stated as a fact in the test case; only the RNI registration and the outcome's explanation say anything about it.",
+        nl: "Waar het kind woont is niet vastgesteld: het testgeval geeft een reden die de vermelde feiten tegenspreken. De gemeente zou dat moeten nagaan.",
+        en: "Where the child lives is not established: the test case gives a reason that the stated facts contradict. The municipality would have to check it.",
       },
       {
         nl: "Welk document een gemeente in plaats daarvan zou accepteren is niet vastgelegd: de procedure van de fictieve gemeente is in de starter verzonnen.",
