@@ -1,0 +1,963 @@
+{
+  "schema": "besluitlens.evidence-package",
+  "schemaVersion": "1.0.0",
+  "packageId": "bl-voogdij-derde-v1",
+  "slug": "voogdij-derde",
+  "scenarioId": "gerechtelijke-uitspraak:99",
+  "curated": true,
+  "simulation": {
+    "label": {
+      "nl": "Demonstratie met fictieve gegevens — geen echt besluit",
+      "en": "Demonstration with fictional data — not a real decision"
+    },
+    "decisionStatus": "fictional_example_no_real_decision",
+    "municipality": {
+      "nl": "Gemeente Voorbeeldstad (fictief)",
+      "en": "Example Town municipality (fictional)"
+    }
+  },
+  "starter": {
+    "repository": "https://github.com/govtechnl/onegov3-open-algoritme",
+    "pinnedCommit": "7fc88e3e991e3995c687e7eeadf1f16e01f0e8fa",
+    "rvigCommit": "1d736060ff14bb912c5e970ef6de4f07db2c1597",
+    "licence": "Apache-2.0 (code) · CC BY 4.0 (data/docs) · EUPL-1.2 (RvIG cases)"
+  },
+  "algorithmRole": {
+    "mode": "expected_fixture_output",
+    "executed": false,
+    "statement": {
+      "nl": "Het algoritme leidt af wie gezag heeft; het neemt geen besluit. Hier is de uitkomst een verwachte uitkomst uit een openbaar testgeval, niet het resultaat van een uitvoering.",
+      "en": "The algorithm derives who holds gezag; it takes no decision. Here the outcome is an expected outcome from a public test case, not the result of an execution."
+    },
+    "registerLinkJustifiedFor": [
+      {
+        "nl": "het doel van het algoritme",
+        "en": "the purpose of the algorithm"
+      },
+      {
+        "nl": "de gebruikte gegevens (31 genoemd)",
+        "en": "the data elements used (31 named)"
+      },
+      {
+        "nl": "de wettelijke grondslag",
+        "en": "the legal basis"
+      },
+      {
+        "nl": "de beschreven menselijke tussenkomst",
+        "en": "the described human intervention"
+      },
+      {
+        "nl": "de plek van de openbare broncode",
+        "en": "the location of the public source code"
+      }
+    ],
+    "registerLinkNotJustifiedFor": [
+      {
+        "nl": "dat dit besluit het algoritme gebruikte (R06: de registratie noemt geen besluiten)",
+        "en": "that this decision used the algorithm (R06: the register names no decisions)"
+      },
+      {
+        "nl": "een route voor inwoners om een uitkomst aan te vechten (R08)",
+        "en": "a resident's route to contest an outcome (R08)"
+      },
+      {
+        "nl": "enig dossier van een individueel besluit",
+        "en": "any record of an individual decision"
+      }
+    ]
+  },
+  "perspective": "minderjarige",
+  "decision": {
+    "applies": true,
+    "id": "reisdocument-minderjarige",
+    "title": {
+      "nl": "Aanvraag van een paspoort voor een minderjarige (fictief)",
+      "en": "Application for a passport for a minor (fictional)"
+    },
+    "reasonNotApplicable": null
+  },
+  "headline": {
+    "nl": "Paspoort voor Bert: het gezag ligt niet bij de ouders",
+    "en": "Passport for Bert: gezag does not lie with the parents"
+  },
+  "summary": {
+    "nl": "Een rechterlijke uitspraak benoemt een derde tot voogd. Gezag kan dus ook bij iemand liggen die geen ouder is — het testgeval noemt die persoon niet.",
+    "en": "A court ruling appoints a third party as guardian. Gezag can therefore lie with someone who is not a parent — the test case does not name that person."
+  },
+  "outcomes": [
+    {
+      "id": "outcome-0",
+      "type": "voogdij",
+      "about": "Bert",
+      "holders": [
+        "een voogd"
+      ],
+      "holdersUnknown": true,
+      "explanationNl": null,
+      "underInvestigation": false,
+      "term": {
+        "nl": "voogdij",
+        "en": "guardianship (voogdij)"
+      },
+      "statement": {
+        "nl": "Het gezag over Bert ligt bij een voogd.",
+        "en": "Gezag over Bert lies with a guardian."
+      },
+      "meaning": {
+        "nl": "Dit heet voogdij: iemand die geen ouder is heeft het gezag. Dat kan ook een organisatie voor jeugdzorg zijn.",
+        "en": "This is called guardianship: someone who is not a parent holds gezag. That can also be a youth-care organisation."
+      },
+      "consequence": {
+        "nl": "Wij hebben daarom toestemming nodig van een voogd.",
+        "en": "We therefore need consent from a guardian."
+      },
+      "indeterminate": false,
+      "sourceText": "is het gezag over 'Bert' voogdij"
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-1",
+      "textNl": "Ariana is meerderjarig",
+      "textEn": "Ariana is an adult",
+      "translated": true,
+      "sourceStep": "* [Ariana] is meerderjarig",
+      "sourceLine": 7,
+      "person": "Ariana",
+      "status": "stated_in_test_case",
+      "verified": false,
+      "causalRole": "not_established",
+      "sourceId": "src-fixture"
+    },
+    {
+      "id": "fact-3",
+      "textNl": "Gerard is meerderjarig",
+      "textEn": "Gerard is an adult",
+      "translated": true,
+      "sourceStep": "* [Gerard] is meerderjarig",
+      "sourceLine": 9,
+      "person": "Gerard",
+      "status": "stated_in_test_case",
+      "verified": false,
+      "causalRole": "not_established",
+      "sourceId": "src-fixture"
+    },
+    {
+      "id": "fact-4",
+      "textNl": "De minderjarige persoon Bert met twee ouders Gerda en Aart die ten tijde van de geboorte van de minderjarige niet met elkaar gehuwd waren",
+      "textEn": "The minor Bert has two parents, Gerda and Aart, who were not married to each other when Bert was born",
+      "translated": true,
+      "sourceStep": "Gegeven de minderjarige persoon 'Bert' met twee ouders 'Gerda' en 'Aart' die ten tijde van de geboorte van de minderjarige niet met elkaar gehuwd waren",
+      "sourceLine": 100,
+      "person": "Bert",
+      "status": "stated_in_test_case",
+      "verified": false,
+      "causalRole": "not_established",
+      "sourceId": "src-fixture"
+    },
+    {
+      "id": "fact-5",
+      "textNl": "In een gerechtelijke uitspraak is een derde tot voogd benoemd",
+      "textEn": "In a court ruling a third party was appointed guardian",
+      "translated": true,
+      "sourceStep": "En in een gerechtelijke uitspraak is een derde tot voogd benoemd",
+      "sourceLine": 101,
+      "person": null,
+      "status": "stated_in_test_case",
+      "verified": false,
+      "causalRole": "not_established",
+      "sourceId": "src-fixture"
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule-0",
+      "textNl": "Als er een gerechtelijke uitspraak is dat een voogd gezag heeft, dan is er sprake is van voogdij",
+      "glossEn": "If there is a court ruling that a guardian holds gezag, this is guardianship (voogdij).",
+      "translated": true,
+      "feature": "Gerechtelijke uitspraak",
+      "scenarioTitle": "het gezag is toegewezen aan een derde",
+      "sourceId": "src-rule",
+      "executed": false,
+      "kind": "public_spec_label"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-fixture",
+      "kind": "starter_fixture",
+      "title": {
+        "nl": "Testgeval uit de OneGov-starter (verwachte uitkomst)",
+        "en": "Test case from the OneGov starter (expected outcome)"
+      },
+      "note": {
+        "nl": "Een verwachte uitkomst uit RvIG's openbare specificaties, omgezet naar JSON. Dit is geen uitvoering van het algoritme en geen waarneming van een echt geval.",
+        "en": "An expected outcome from RvIG's public specifications, converted to JSON. This is not an execution of the algorithm and not an observation of a real case."
+      },
+      "url": "https://github.com/govtechnl/onegov3-open-algoritme/blob/7fc88e3e991e3995c687e7eeadf1f16e01f0e8fa/data/rvig-gezag/scenarios.json",
+      "version": "starter 7fc88e3 · RvIG 1d73606",
+      "location": "gerechtelijke-uitspraak:99",
+      "licence": "EUPL-1.2 (© RvIG 2022)",
+      "accessClass": "public"
+    },
+    {
+      "id": "src-rule",
+      "kind": "public_rule_spec",
+      "title": {
+        "nl": "Afleidingsregel: gerechtelijke-uitspraak.feature, regel 99",
+        "en": "Derivation rule: gerechtelijke-uitspraak.feature, line 99"
+      },
+      "note": {
+        "nl": "De openbare regel (Gherkin) waaronder RvIG dit voorbeeld heeft opgenomen. Het regellabel en de ‘gegeven’-stappen zijn geen waargenomen uitvoeringspad.",
+        "en": "The public rule (Gherkin) under which RvIG filed this example. The rule label and the ‘given’ steps are not an observed execution path."
+      },
+      "url": "https://github.com/BRP-API/brp-api-gezag/blob/1d736060ff14bb912c5e970ef6de4f07db2c1597/features/specs/gerechtelijke-uitspraak.feature#L99",
+      "version": "RvIG 1d73606",
+      "location": "features/specs/gerechtelijke-uitspraak.feature:99",
+      "licence": "EUPL-1.2 (© RvIG 2022)",
+      "accessClass": "public"
+    },
+    {
+      "id": "src-register",
+      "kind": "public_register_metadata",
+      "title": {
+        "nl": "Algoritmeregister: De informatievraag Gezag in de BRP API Personen (LARS 61781447)",
+        "en": "Algoritmeregister: De informatievraag Gezag in de BRP API Personen (LARS 61781447)"
+      },
+      "note": {
+        "nl": "Algemene beschrijving van het algoritme. Een register is geen dossier van een individueel besluit.",
+        "en": "A general description of the algorithm. A register is not a record of an individual decision."
+      },
+      "url": "https://algoritmes.overheid.nl/nl/algoritme/oorg10103/61781447/de-informatievraag-gezag-in-de-brp-api-personen",
+      "version": "momentopname / snapshot 2026-11-24",
+      "retrieved": "2026-11-24",
+      "licence": "https://algoritmes.overheid.nl/nl/footer/copyright",
+      "accessClass": "public"
+    },
+    {
+      "id": "src-check",
+      "kind": "local_execution",
+      "title": {
+        "nl": "Registratiecheck (R01–R11), lokaal uitgevoerd",
+        "en": "Registration check (R01–R11), executed locally"
+      },
+      "note": {
+        "nl": "Veldaanwezigheidscontrole op de registratie-momentopname; zegt niets over de inhoudelijke juistheid.",
+        "en": "Field-presence check on the register snapshot; says nothing about substantive correctness."
+      },
+      "version": "TypeScript port, parity-tested against starter Python",
+      "accessClass": "local_generated"
+    },
+    {
+      "id": "src-execution",
+      "kind": "unavailable",
+      "title": {
+        "nl": "Uitvoeringsspoor van het RvIG-algoritme",
+        "en": "Execution trace of the RvIG algorithm"
+      },
+      "note": {
+        "nl": "Niet beschikbaar. Deze prototype voert het algoritme niet uit en heeft geen toegang tot een auditspoor. Welke regelstappen een echte uitvoering doorloopt, is dus niet waargenomen.",
+        "en": "Not available. This prototype does not execute the algorithm and has no access to an audit trail. Which rule steps a real execution would pass through is therefore not observed."
+      },
+      "accessClass": "none"
+    },
+    {
+      "id": "src-events",
+      "kind": "synthetic_event",
+      "title": {
+        "nl": "Synthetische gebeurtenissen (BesluitLens)",
+        "en": "Synthetic events (BesluitLens)"
+      },
+      "note": {
+        "nl": "Lokaal gegenereerd voor deze demo. Geen organisatie of logboek is geraadpleegd.",
+        "en": "Generated locally for this demo. No organisation or log was accessed."
+      },
+      "accessClass": "local_generated"
+    },
+    {
+      "id": "src-decision",
+      "kind": "fictional_decision",
+      "title": {
+        "nl": "Fictief besluit: paspoort voor een minderjarige",
+        "en": "Fictional decision: passport for a minor"
+      },
+      "note": {
+        "nl": "Gemeente en procedure zijn fictief en door de starter verzonnen; het is niet het beleid van een echte gemeente.",
+        "en": "The municipality and procedure are fictional, made up in the starter; they are not the policy of a real municipality."
+      },
+      "url": "https://github.com/govtechnl/onegov3-open-algoritme/blob/7fc88e3e991e3995c687e7eeadf1f16e01f0e8fa/data/besluiten/reisdocument-minderjarige.yaml",
+      "version": "starter 7fc88e3",
+      "licence": "CC BY 4.0",
+      "accessClass": "public"
+    },
+    {
+      "id": "src-law",
+      "kind": "public_legal_text",
+      "title": {
+        "nl": "Paspoortwet, artikel 34 (zoals aangehaald door de starter)",
+        "en": "Paspoortwet, article 34 (as cited by the starter)"
+      },
+      "note": {
+        "nl": "Door de starter aangehaald; hier niet zelfstandig juridisch getoetst. Juridische review is nodig voor echt gebruik.",
+        "en": "Cited by the starter; not independently legally verified here. Legal review is needed for real use."
+      },
+      "url": "https://wetten.overheid.nl/BWBR0005212",
+      "accessClass": "public"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-outcome-0",
+      "type": "outcome",
+      "text": {
+        "nl": "Het testgeval verwacht als uitkomst: voogdij. Het gezag over Bert ligt bij een voogd.",
+        "en": "The test case expects this outcome: guardianship (voogdij). Gezag over Bert lies with a guardian."
+      },
+      "basis": "fixture_expectation",
+      "reviewStatus": "needs_domain_review",
+      "reviewer": null,
+      "links": [
+        {
+          "type": "derived_from",
+          "to": "src-fixture"
+        },
+        {
+          "type": "documents",
+          "to": "rule-0"
+        },
+        {
+          "type": "unknown",
+          "to": "src-execution"
+        }
+      ],
+      "missing": [
+        {
+          "nl": "Geen uitvoeringsspoor: welke stappen tot deze uitkomst leidden is niet waargenomen.",
+          "en": "No execution trace: which steps led to this outcome was not observed."
+        }
+      ],
+      "limitations": [
+        {
+          "nl": "Verwachte uitkomst van een openbaar testgeval, niet het resultaat van een uitvoering en niet de uitkomst voor een echt persoon.",
+          "en": "Expected outcome of a public test case; not the result of an execution and not the outcome for a real person."
+        }
+      ]
+    },
+    {
+      "id": "claim-facts",
+      "type": "facts",
+      "text": {
+        "nl": "Het testgeval noemt 4 gegevens. Dit zijn gegevens zoals ze in het testgeval staan: niet gecontroleerd, en niet vastgesteld als doorslaggevend.",
+        "en": "The test case lists 4 data items. These are facts as stated in the test case: not verified, and not established as decisive."
+      },
+      "basis": "fixture_expectation",
+      "reviewStatus": "not_reviewed",
+      "reviewer": null,
+      "links": [
+        {
+          "type": "supports",
+          "to": "fact-1"
+        },
+        {
+          "type": "supports",
+          "to": "fact-3"
+        },
+        {
+          "type": "supports",
+          "to": "fact-4"
+        },
+        {
+          "type": "supports",
+          "to": "fact-5"
+        }
+      ],
+      "missing": [
+        {
+          "nl": "Welke gegevens doorslaggevend waren is onbekend.",
+          "en": "Which data items were decisive is unknown."
+        }
+      ],
+      "limitations": [
+        {
+          "nl": "Fictieve personen; relatieve datums (‘7 jaar geleden’) zijn zoals geschreven overgenomen.",
+          "en": "Fictional persons; relative dates (‘7 years ago’) are kept as written."
+        }
+      ]
+    },
+    {
+      "id": "claim-rule",
+      "type": "rule",
+      "text": {
+        "nl": "De openbare specificatie bevat de hieronder getoonde regel bij dit voorbeeld. Een regellabel is geen bewijs dat de regel is uitgevoerd.",
+        "en": "The public specification contains the rule shown below for this example. A rule label is not proof that the rule was executed."
+      },
+      "basis": "public_statement",
+      "reviewStatus": "needs_domain_review",
+      "reviewer": null,
+      "links": [
+        {
+          "type": "derived_from",
+          "to": "src-rule"
+        },
+        {
+          "type": "unknown",
+          "to": "src-execution"
+        }
+      ],
+      "missing": [
+        {
+          "nl": "Of en hoe de regel in een echte uitvoering is toegepast.",
+          "en": "Whether and how the rule was applied in a real execution."
+        }
+      ],
+      "limitations": [
+        {
+          "nl": "Regellabel ≠ uitvoeringspad.",
+          "en": "Rule label ≠ execution path."
+        }
+      ]
+    },
+    {
+      "id": "claim-role",
+      "type": "algorithm_role",
+      "text": {
+        "nl": "Wie het gezag heeft, bepaalt het algoritme 'De informatievraag Gezag in de BRP API Personen' van de overheid (Rijksdienst voor Identiteitsgegevens). Dat gebeurt met vaste, openbare regels en met gegevens uit de Basisregistratie Personen (BRP). Het algoritme neemt zelf geen besluit. Het besluit zelf neemt een bestuursorgaan, zoals een gemeente.",
+        "en": "The algorithm ‘De informatievraag Gezag in de BRP API Personen’ of the government (Rijksdienst voor Identiteitsgegevens) determines who holds gezag. It does so with fixed, public rules and data from the Basisregistratie Personen (BRP). The algorithm does not take a decision itself. The decision itself is taken by an administrative body, such as a municipality."
+      },
+      "basis": "public_statement",
+      "reviewStatus": "not_reviewed",
+      "reviewer": null,
+      "links": [
+        {
+          "type": "derived_from",
+          "to": "src-register"
+        }
+      ],
+      "missing": [],
+      "limitations": [
+        {
+          "nl": "Uit de registratietekst (menselijke tussenkomst); de registratie noemt dit besluit niet.",
+          "en": "From the register text (human intervention); the register does not name this decision."
+        }
+      ]
+    },
+    {
+      "id": "claim-consequence",
+      "type": "consequence",
+      "text": {
+        "nl": "In het fictieve voorbeeld betekent dit voor de aanvraag: Wij hebben daarom toestemming nodig van een voogd.",
+        "en": "In the fictional example this means for the application: We therefore need consent from a guardian."
+      },
+      "basis": "fictional_example",
+      "reviewStatus": "needs_domain_review",
+      "reviewer": null,
+      "links": [
+        {
+          "type": "derived_from",
+          "to": "src-decision"
+        },
+        {
+          "type": "documents",
+          "to": "src-law"
+        }
+      ],
+      "missing": [],
+      "limitations": [
+        {
+          "nl": "De procedure van de fictieve gemeente is verzonnen. Controleer met de challenge owners voordat u dit als praktijk presenteert (starter).",
+          "en": "The fictional municipality's procedure is made up. Check with the challenge owners before presenting it as practice (starter)."
+        }
+      ]
+    },
+    {
+      "id": "claim-register",
+      "type": "register",
+      "text": {
+        "nl": "De registratie beschrijft dit algoritme in het algemeen. Ze noemt niet voor welke besluiten de uitkomst wordt gebruikt (R06) en beschrijft geen route voor inwoners (R08). De koppeling met deze casus komt uit het voorbeeld, niet uit de registratie.",
+        "en": "The register describes this algorithm in general. It does not name the decisions the outcome is used for (R06) and describes no route for residents (R08). The link to this case comes from the example, not from the register."
+      },
+      "basis": "local_check",
+      "reviewStatus": "not_reviewed",
+      "reviewer": null,
+      "links": [
+        {
+          "type": "derived_from",
+          "to": "src-check"
+        },
+        {
+          "type": "documents",
+          "to": "src-register"
+        }
+      ],
+      "missing": [
+        {
+          "nl": "Welke besluiten de uitkomst gebruiken (R06). Route voor inwoners (R08).",
+          "en": "Which decisions use the outcome (R06). A resident route (R08)."
+        }
+      ],
+      "limitations": [
+        {
+          "nl": "Veldaanwezigheid is geen inhoudelijke beoordeling.",
+          "en": "Field presence is not a substantive assessment."
+        }
+      ]
+    },
+    {
+      "id": "claim-boundary",
+      "type": "boundary",
+      "text": {
+        "nl": "Dit is een openbare testuitkomst, geen besluit van een gemeente. Er is geen besluit genomen, geen BRP geraadpleegd en geen wettelijke uitkomst berekend.",
+        "en": "This is a public test output, not a decision by a municipality. No decision was taken, no BRP was consulted and no legal result was calculated."
+      },
+      "basis": "boundary",
+      "reviewStatus": "not_reviewed",
+      "reviewer": null,
+      "links": [
+        {
+          "type": "unknown",
+          "to": "src-execution"
+        }
+      ],
+      "missing": [],
+      "limitations": []
+    }
+  ],
+  "tensions": [],
+  "unknowns": [
+    {
+      "nl": "Of een echte gemeente deze uitkomst ooit voor een echt besluit heeft gebruikt.",
+      "en": "Whether any real municipality ever used this outcome for a real decision."
+    },
+    {
+      "nl": "Welke regelstappen een echte uitvoering zou doorlopen en welke gegevens daarbij doorslaggevend zijn.",
+      "en": "Which rule steps a real execution would pass through and which data items would be decisive."
+    },
+    {
+      "nl": "Wie de voogd is, staat niet in het testgeval. Ariana en Gerard komen voor als meerderjarige personen, maar de stappen zeggen niet of een van hen de voogd is. We vullen dat niet in.",
+      "en": "Who the guardian is, is not in the test case. Ariana and Gerard appear as adults, but the steps do not say whether either is the guardian. We do not fill that in."
+    }
+  ],
+  "limitations": [
+    {
+      "nl": "De testgevallen zijn verwachte uitkomsten. Het RvIG-algoritme is niet uitgevoerd, er is geen BRP geraadpleegd en er is geen wettelijke uitkomst berekend.",
+      "en": "The test cases are expected outcomes. RvIG's algorithm was not executed, no BRP was consulted and no legal result was calculated."
+    },
+    {
+      "nl": "Regellabels en ‘gegeven’-stappen zijn geen waargenomen uitvoeringspad.",
+      "en": "Rule labels and ‘given’ steps are not an observed execution path."
+    },
+    {
+      "nl": "De gemeente, het besluit en de procedure zijn fictief. Er is geen echt besluit genomen.",
+      "en": "The municipality, the decision and the procedure are fictional. No real decision was taken."
+    },
+    {
+      "nl": "Gegevens zijn gegevens zoals vermeld in het testgeval — niet gecontroleerd en niet aangetoond als doorslaggevend.",
+      "en": "Data are as stated in the test case — not verified and not shown to be decisive."
+    },
+    {
+      "nl": "Onderzoek, geen juridisch advies. Voor echt gebruik is beoordeling door een domein- en juridisch expert nodig.",
+      "en": "Research, not legal advice. Real use requires review by a domain and legal expert."
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-1",
+      "at": "D+0 09:14",
+      "actor": {
+        "nl": "Gemeente Voorbeeldstad (fictief)",
+        "en": "Example Town municipality (fictional)"
+      },
+      "title": {
+        "nl": "Aanvraag paspoort ontvangen",
+        "en": "Passport application received"
+      },
+      "detail": {
+        "nl": "Een fictieve baliemedewerker registreert de aanvraag. Er is geen echte aanvraag.",
+        "en": "A fictional front-desk employee registers the application. There is no real application."
+      },
+      "simulated": true,
+      "provenance": "synthetic",
+      "canShow": {
+        "nl": "Dat in een echt systeem een aanvraag zou zijn geregistreerd.",
+        "en": "That in a real system an application would have been registered."
+      },
+      "cannotShow": {
+        "nl": "Dat de regel is toegepast, dat een bepaald gegeven doorslaggevend was, of dat dit in een echt systeem zo gebeurde.",
+        "en": "That a rule was applied, that a particular fact was decisive, or that this happened in a real system."
+      }
+    },
+    {
+      "id": "ev-2",
+      "at": "D+0 09:15",
+      "actor": {
+        "nl": "Gemeente Voorbeeldstad (fictief)",
+        "en": "Example Town municipality (fictional)"
+      },
+      "title": {
+        "nl": "Gezaginformatie gevraagd",
+        "en": "Gezag information requested"
+      },
+      "detail": {
+        "nl": "Gesimuleerd verzoek aan de gezag-informatievraag voor het kind uit het testgeval. Er is geen verbinding met de BRP of RvIG gemaakt.",
+        "en": "Simulated request to the gezag information service for the child in the test case. No connection to the BRP or RvIG was made."
+      },
+      "simulated": true,
+      "provenance": "synthetic",
+      "canShow": {
+        "nl": "Dat een gegevensverzoek is gedaan (in een echt systeem).",
+        "en": "That a data request was made (in a real system)."
+      },
+      "cannotShow": {
+        "nl": "Dat de regel is toegepast, dat een bepaald gegeven doorslaggevend was, of dat dit in een echt systeem zo gebeurde.",
+        "en": "That a rule was applied, that a particular fact was decisive, or that this happened in a real system."
+      }
+    },
+    {
+      "id": "ev-3",
+      "at": "D+0 09:15",
+      "actor": {
+        "nl": "Gezag-informatievraag (gesimuleerd)",
+        "en": "Gezag information request (simulated)"
+      },
+      "title": {
+        "nl": "Antwoord ontvangen: verwachte uitkomst uit testgeval",
+        "en": "Answer received: expected outcome from test case"
+      },
+      "detail": {
+        "nl": "Het antwoord is de verwachte uitkomst uit het openbare testgeval. Het algoritme van RvIG is niet uitgevoerd.",
+        "en": "The answer is the expected outcome from the public test case. RvIG's algorithm was not executed."
+      },
+      "simulated": true,
+      "provenance": "synthetic",
+      "canShow": {
+        "nl": "Dat een uitkomst is verstrekt (in een echt systeem).",
+        "en": "That an outcome was supplied (in a real system)."
+      },
+      "cannotShow": {
+        "nl": "Dat de regel is toegepast, dat een bepaald gegeven doorslaggevend was, of dat dit in een echt systeem zo gebeurde.",
+        "en": "That a rule was applied, that a particular fact was decisive, or that this happened in a real system."
+      }
+    },
+    {
+      "id": "ev-4",
+      "at": "D+0 09:21",
+      "actor": {
+        "nl": "Gemeente Voorbeeldstad (fictief)",
+        "en": "Example Town municipality (fictional)"
+      },
+      "title": {
+        "nl": "Uitkomst getoond aan medewerker",
+        "en": "Outcome shown to caseworker"
+      },
+      "detail": {
+        "nl": "De medewerker ziet de uitkomst. Een mens beslist; het algoritme neemt zelf geen besluit.",
+        "en": "The caseworker sees the outcome. A person decides; the algorithm does not decide by itself."
+      },
+      "simulated": true,
+      "provenance": "synthetic",
+      "canShow": {
+        "nl": "Dat een medewerker de uitkomst had kunnen zien.",
+        "en": "That a caseworker could have seen the outcome."
+      },
+      "cannotShow": {
+        "nl": "Dat de regel is toegepast, dat een bepaald gegeven doorslaggevend was, of dat dit in een echt systeem zo gebeurde.",
+        "en": "That a rule was applied, that a particular fact was decisive, or that this happened in a real system."
+      }
+    },
+    {
+      "id": "ev-5",
+      "at": "D+0 09:40",
+      "actor": {
+        "nl": "Gemeente Voorbeeldstad (fictief)",
+        "en": "Example Town municipality (fictional)"
+      },
+      "title": {
+        "nl": "Toestemming van voogd gevraagd (voorbeeld)",
+        "en": "Consent requested from guardian (example)"
+      },
+      "detail": {
+        "nl": "Fictieve gemeente-procedure uit de starter: toestemming van de voogd. Wie dat is, staat niet in het testgeval.",
+        "en": "Fictional municipal procedure from the starter: consent from the guardian. Who that is, is not in the test case."
+      },
+      "simulated": true,
+      "provenance": "synthetic",
+      "canShow": {
+        "nl": "Dat een volgende stap in het fictieve voorbeeld is gezet.",
+        "en": "That a next step was taken in the fictional example."
+      },
+      "cannotShow": {
+        "nl": "Dat de regel is toegepast, dat een bepaald gegeven doorslaggevend was, of dat dit in een echt systeem zo gebeurde.",
+        "en": "That a rule was applied, that a particular fact was decisive, or that this happened in a real system."
+      }
+    },
+    {
+      "id": "ev-6",
+      "at": "D+1 10:02",
+      "actor": {
+        "nl": "Gemeente Voorbeeldstad (fictief)",
+        "en": "Example Town municipality (fictional)"
+      },
+      "title": {
+        "nl": "Uitlegbrief klaargezet (voorbeeld)",
+        "en": "Explanation letter prepared (example)"
+      },
+      "detail": {
+        "nl": "BesluitLens toont dit als voorbeeld van de uitleg die bij een besluit zou kunnen horen. Er is geen echt besluit genomen.",
+        "en": "BesluitLens shows this as an example of the explanation that could accompany a decision. No real decision was taken."
+      },
+      "simulated": true,
+      "provenance": "synthetic",
+      "canShow": {
+        "nl": "Dat dit voorbeeld is gegenereerd.",
+        "en": "That this example was generated."
+      },
+      "cannotShow": {
+        "nl": "Dat de regel is toegepast, dat een bepaald gegeven doorslaggevend was, of dat dit in een echt systeem zo gebeurde.",
+        "en": "That a rule was applied, that a particular fact was decisive, or that this happened in a real system."
+      }
+    }
+  ],
+  "fixtureTags": {
+    "tags": [],
+    "skipVerify": false,
+    "todo": false
+  },
+  "review": {
+    "status": "not_reviewed",
+    "realReviewer": null,
+    "note": {
+      "nl": "Er heeft geen echte beoordeling plaatsgevonden. Elke beoordeling in de werkruimte is lokale demo-activiteit.",
+      "en": "No real review has taken place. Any review in the workspace is local demo activity."
+    }
+  },
+  "capabilities": [
+    {
+      "id": "starter-fixtures",
+      "name": {
+        "nl": "RvIG-testgevallen uit de starter (294 gevallen, 307 uitkomsten)",
+        "en": "RvIG test cases from the starter (294 cases, 307 outcomes)"
+      },
+      "status": "fixture_backed",
+      "detail": {
+        "nl": "Verwachte uitkomsten van openbare specificaties. Geen uitvoering van het algoritme.",
+        "en": "Expected outcomes from public specifications. No execution of the algorithm."
+      }
+    },
+    {
+      "id": "rvig-execution",
+      "name": {
+        "nl": "Uitvoering van het RvIG-gezagalgoritme",
+        "en": "Execution of the RvIG gezag algorithm"
+      },
+      "status": "unavailable",
+      "detail": {
+        "nl": "Niet gebouwd: de Java-module heeft een database met BRP-gegevens nodig. Er is geen BRP-koppeling en er wordt geen wettelijke uitkomst berekend.",
+        "en": "Not built: the Java module needs a database with BRP data. There is no BRP connection and no legal result is calculated."
+      }
+    },
+    {
+      "id": "registration-check",
+      "name": {
+        "nl": "Registratiecheck (11 vragen) — TypeScript-port, live in de browser/server",
+        "en": "Registration check (11 questions) — TypeScript port, live"
+      },
+      "status": "actual_local_execution",
+      "detail": {
+        "nl": "Draait echt, lokaal, op de openbare registratie-momentopname. Pariteit met de Python-tool van de starter wordt getest.",
+        "en": "Really runs, locally, on the public register snapshot. Parity with the starter's Python tool is tested."
+      }
+    },
+    {
+      "id": "python-generation",
+      "name": {
+        "nl": "Starter-tooling (Python) uitgevoerd bij het genereren van data",
+        "en": "Starter tooling (Python) executed during data generation"
+      },
+      "status": "actual_local_execution",
+      "detail": {
+        "nl": "scripts/generate-data.py voert check, explain en specs van de starter uit en schrijft referentie-uitvoer.",
+        "en": "scripts/generate-data.py executes the starter's check, explain and specs and writes reference output."
+      }
+    },
+    {
+      "id": "synthetic-timeline",
+      "name": {
+        "nl": "Tijdlijn van gegevensverwerking",
+        "en": "Data-processing timeline"
+      },
+      "status": "synthetic",
+      "detail": {
+        "nl": "Gegenereerde, zichtbaar gesimuleerde gebeurtenissen. Geen logboek van een organisatie is geraadpleegd.",
+        "en": "Generated, visibly simulated events. No organisation's log was accessed."
+      }
+    },
+    {
+      "id": "review-actions",
+      "name": {
+        "nl": "Beoordelingsacties van de reviewer",
+        "en": "Reviewer actions"
+      },
+      "status": "simulated",
+      "detail": {
+        "nl": "Lokale demo-activiteit in uw browser. Geen echte beoordelaar, validatie of goedkeuring.",
+        "en": "Local demo activity in your browser. No real reviewer, validation or approval."
+      }
+    },
+    {
+      "id": "drafts-export",
+      "name": {
+        "nl": "Concepten, afdrukken en export (JSON, tekst)",
+        "en": "Drafts, print and export (JSON, text)"
+      },
+      "status": "implemented",
+      "detail": {
+        "nl": "Alles lokaal. Er wordt niets verstuurd en niets op een server bewaard.",
+        "en": "All local. Nothing is sent and nothing is stored on a server."
+      }
+    },
+    {
+      "id": "i18n",
+      "name": {
+        "nl": "Tweetalig (NL/EN) met behoud van casus en pagina",
+        "en": "Bilingual (NL/EN) preserving case and page"
+      },
+      "status": "implemented",
+      "detail": {
+        "nl": "Sleutelpariteit wordt getest. Brontekst van testgevallen blijft Nederlands; Engels is een eigen vertaling voor de uitgelichte casussen.",
+        "en": "Key parity is tested. Test-case source text stays Dutch; English is an own translation for the featured cases."
+      }
+    },
+    {
+      "id": "live-register",
+      "name": {
+        "nl": "Live ophalen uit het Algoritmeregister",
+        "en": "Live fetch from the Algoritmeregister"
+      },
+      "status": "future",
+      "detail": {
+        "nl": "Niet gebouwd. De demo werkt volledig op de vastgezette momentopname van 24 november 2026.",
+        "en": "Not built. The demo works entirely on the pinned snapshot of 24 November 2026."
+      }
+    },
+    {
+      "id": "ldv",
+      "name": {
+        "nl": "Koppeling met een Logboek Dataverwerkingen (LDV)",
+        "en": "Connection to a Logboek Dataverwerkingen (LDV)"
+      },
+      "status": "future",
+      "detail": {
+        "nl": "Alleen ontworpen (zie Platform). Geen conformiteit met enige standaard geclaimd.",
+        "en": "Design only (see Platform). No conformance to any standard is claimed."
+      }
+    },
+    {
+      "id": "panel",
+      "name": {
+        "nl": "Inbedbaar besluitpaneel",
+        "en": "Embeddable decision panel"
+      },
+      "status": "future",
+      "detail": {
+        "nl": "Alleen ontworpen. Het pakketformaat en de API-route zijn de eerste bouwstenen.",
+        "en": "Design only. The package format and API route are the first building blocks."
+      }
+    },
+    {
+      "id": "regelrecht",
+      "name": {
+        "nl": "RegelRecht-voorbeeld (apart regelvoorbeeld)",
+        "en": "RegelRecht example (separate rules example)"
+      },
+      "status": "unavailable",
+      "detail": {
+        "nl": "Niet geverifieerd: in deze omgeving was geen Rust-toolchain beschikbaar en er is geen poging gedaan om de engine te bouwen of uit te voeren. Niets nagebootst.",
+        "en": "Not verified: no Rust toolchain was available in this environment and no attempt was made to build or run the engine. Nothing is faked."
+      }
+    },
+    {
+      "id": "ai-drafting",
+      "name": {
+        "nl": "AI-ondersteund opstellen",
+        "en": "AI-assisted drafting"
+      },
+      "status": "unavailable",
+      "detail": {
+        "nl": "Niet gebouwd. De demo werkt zonder externe AI-aanbieder; er gaan geen persoonsgegevens naar externe diensten.",
+        "en": "Not built. The demo works without an external AI provider; no personal data goes to external services."
+      }
+    },
+    {
+      "id": "brp",
+      "name": {
+        "nl": "BRP-koppeling / echte persoonsgegevens",
+        "en": "BRP connection / real personal data"
+      },
+      "status": "unavailable",
+      "detail": {
+        "nl": "Bewust niet aanwezig. Alle personen zijn fictief.",
+        "en": "Deliberately absent. All persons are fictional."
+      }
+    },
+    {
+      "id": "resident-companion",
+      "name": {
+        "nl": "Vraaggenoot met gecontroleerde antwoorden",
+        "en": "Companion with curated answers"
+      },
+      "status": "implemented",
+      "detail": {
+        "nl": "Antwoorden zijn vooraf geschreven en deterministisch gekoppeld aan het bewijspakket: geen netwerk, geen model. Het gesprek blijft op de pagina en wordt niet bewaard.",
+        "en": "Answers are pre-written and deterministically linked to the evidence package: no network, no model. The conversation stays on the page and is not stored."
+      }
+    },
+    {
+      "id": "companion-ai",
+      "name": {
+        "nl": "Optionele AI-antwoorden (experimenteel)",
+        "en": "Optional AI answers (experimental)"
+      },
+      "status": "unavailable",
+      "detail": {
+        "nl": "Standaard uit. Alleen actief als een beheerder GREENPT_API_KEY (GreenPT chat-completions) of BESLUITLENS_AI_ENDPOINT instelt (zie README); zonder configuratie geeft de API 503 en blijven de gecontroleerde antwoorden staan. De sleutel blijft op de server; prompts worden niet gelogd of bewaard.",
+        "en": "Off by default. Active only when an administrator sets GREENPT_API_KEY (GreenPT chat completions) or BESLUITLENS_AI_ENDPOINT (see the README); without configuration the API returns 503 and curated answers remain. The key stays on the server; prompts are never logged or stored."
+      }
+    },
+    {
+      "id": "cloud-speech",
+      "name": {
+        "nl": "Optionele spraak in de cloud (STT + TTS)",
+        "en": "Optional cloud speech (STT + TTS)"
+      },
+      "status": "unavailable",
+      "detail": {
+        "nl": "Standaard uit. Beide spraakrichtingen lopen via OpenRouter met Fish Audio: opnemen naar Transcribe 2 Pro (free) en voorlezen naar S3 Pro (free) — niet gegarandeerd in de EU. Chat-vragen gaan naar GreenPT. Pas ná toestemming en met sleutels op de server; het gesproken tekst is exact het getoonde antwoord en bij storing valt de browser terug. Zonder sleutels werkt de demo volledig zonder deze functies.",
+        "en": "Off by default. Both speech directions run through OpenRouter with Fish Audio: recording to Transcribe 2 Pro (free) and read-aloud to S3 Pro (free) — not guaranteed to be processed in the EU. Chat questions go to GreenPT. Only after consent, with keys server-side; the spoken text is exactly the displayed answer and the browser is the fallback on failure. Without keys the demo works fully without these features."
+      }
+    },
+    {
+      "id": "read-aloud",
+      "name": {
+        "nl": "Voorlezen van getoonde tekst",
+        "en": "Read-aloud of on-screen text"
+      },
+      "status": "implemented",
+      "detail": {
+        "nl": "Optioneel, geen autoplay en geen microfoon: gebruikt de spraakfunctie van de browser met zichtbare status, pauze en stoppen. Beschikbaarheid wordt eerlijk gemeld.",
+        "en": "Optional, no autoplay and no microphone: uses the browser's speech function with visible status, pause and stop. Availability is reported honestly."
+      }
+    },
+    {
+      "id": "speech-input",
+      "name": {
+        "nl": "Spraaknotatie voor het stellen van een vraag",
+        "en": "Speech input for asking a question"
+      },
+      "status": "implemented",
+      "detail": {
+        "nl": "Alleen in browsers met spraakherkenning; het transcript moet worden bewerkt en bevestigd vóór het een vraag wordt. Niets wordt opgeslagen of doorgestuurd door de app.",
+        "en": "Only in browsers with speech recognition; the transcript must be edited and confirmed before it becomes a question. Nothing is stored or forwarded by the app."
+      }
+    }
+  ]
+}
