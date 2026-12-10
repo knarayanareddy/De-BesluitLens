@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+
+.env
+.env.*
+!.env.example
+
+*.key
+test-results/
+playwright-report/
+.e2e-browser.json
+.DS_Store

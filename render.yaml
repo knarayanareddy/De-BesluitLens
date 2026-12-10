@@ -1,0 +1,59 @@
+# Render blueprint for BesluitLens.
+#
+# The app lives in onegov-open-algoritme-development/ — `rootDir` below is what
+# makes a repo-root blueprint work for a subdirectory app.
+#
+# Apply it with: Render dashboard → New → Blueprint → pick this repository.
+# Render reads this file, creates the service, and asks only for the two secret
+# values (the ones marked `sync: false`). Nothing secret is stored in this file.
+#
+# The app runs WITHOUT any of the secrets: curated answers and honest
+# "unavailable" states are the default. The two keys only switch on the optional
+# AI surfaces.
+services:
+  - type: web
+    name: besluitlens
+    runtime: node
+    # Free is enough to look at it; it spins down after ~15 minutes idle, so the
+    # first request after a pause takes a few seconds. Use `starter` on demo day.
+    plan: free
+    # EU region: this is a Dutch government demonstration. Pick the one nearest
+    # your audience if you prefer; nothing here depends on the region.
+    region: frankfurt
+    branch: main
+    rootDir: onegov-open-algoritme-development
+    # `--include=dev` is deliberate: Render may run the build with
+    # NODE_ENV=production, and `next build` needs typescript, tailwind, postcss
+    # and eslint-config-next, which are devDependencies. Without this flag the
+    # build fails with a missing-module error.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    # The app serves /api/health (200 with `ok: true`), and reports the optional
+    # database as configured/unconfigured instead of failing.
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Next.js 16 on Node 22 — the version the test suite runs on.
+      - key: NODE_VERSION
+        value: "22"
+      # Render's proxy sets x-forwarded-for on every request, so per-client rate
+      # limits can key off it. Without this, all callers share one bucket (safe,
+      # but a single visitor's burst would throttle everyone). The per-process
+      # daily budget bounds total provider spend either way — see
+      # src/lib/rate-limit.ts.
+      - key: BESLUITLENS_TRUST_PROXY
+        value: "1"
+      # Optional. Leave empty to run without AI; nothing else changes.
+      - key: GREENPT_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      # Optional overrides, empty by default. Documented in .env.example.
+      - key: BESLUITLENS_AI_MODEL
+        sync: false
+      - key: BESLUITLENS_GREENPT_BASE_URL
+        sync: false
+      # Optional Postgres. The app runs fully without it; /api/health then
+      # reports `database: { configured: false }`.
+      - key: DATABASE_URL
+        sync: false

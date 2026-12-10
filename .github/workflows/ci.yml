@@ -1,0 +1,58 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: onegov-open-algoritme-development
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: onegov-open-algoritme-development/package-lock.json
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  # Keyless browser suite, then the cloud suite with dummy keys. playwright.config.ts
+  # builds and serves the app itself (:3199 keyless, :3201 cloud). With no
+  # @sparticuz/chromium installed, prepare-browser.mjs leaves the browser choice to
+  # Playwright, so the Chromium installed below is the one used.
+  e2e:
+    needs: check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: onegov-open-algoritme-development
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: onegov-open-algoritme-development/package-lock.json
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm run test:e2e:cloud
