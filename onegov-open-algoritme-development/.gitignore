@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# next.js build output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# environment (the app runs without any of these)
+.env
+.env.*
+!.env.example
+
+# tooling / misc
+coverage/
+.DS_Store
+
+# playwright (e2e)
+test-results/
+playwright-report/
+.e2e-browser.json

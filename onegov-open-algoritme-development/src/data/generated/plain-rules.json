@@ -1,0 +1,78 @@
+{
+  "generatedAt": "2026-12-09T23:52:29.315Z",
+  "model": "glm-5.3",
+  "endpoint": "api.greenpt.ai (EU)",
+  "promptSha256": "0575823b8a5c48d4b8b4d0e8353f6e2c01a198223b3e8640b8286a2a4d067dc4",
+  "items": [
+    {
+      "ruleSha256": "2b39b6bfbc376b3bd19813bd67d42f16f12a5504ab03325a098326a98efec078",
+      "sourceText": "Als de ouders na de geboorte van minderjarige een periode met elkaar gehuwd zijn (geweest) of partnerschap hebben (gehad), dan hebben de ouders gezamenlijk ouderlijk gezag",
+      "nl": "De ouders zijn samen getrouwd geweest of hadden een geregistreerd partnerschap na de geboorte van het kind. Daarom hebben beide ouders samen het ouderlijk gezag.",
+      "en": "The parents were married to each other or had a registered partnership after the child's birth. Therefore, both parents jointly have parental authority.",
+      "checks": {
+        "jsonParses": true,
+        "nlWords": 25,
+        "enWords": 23,
+        "maxWords": true,
+        "numbersFromSource": true,
+        "forbiddenPhrases": true
+      },
+      "humanReviewed": false
+    },
+    {
+      "ruleSha256": "a9590fab1df792dfa1d4be3a29446a9c93c3066224a8ff6def19253339051605",
+      "sourceText": "een persoon die in RNI staat ingeschreven krijgt gezag niet te bepalen geleverd wanneer de leeftijd lager is dan 18 jaar",
+      "nl": "Is iemand jonger dan 18 jaar en ingeschreven in de RNI? Dan is de uitkomst over het gezag: ‘gezag niet te bepalen’.",
+      "en": "If a person is under 18 and registered in the RNI, the outcome about parental authority is: ‘gezag cannot be determined’ (gezag niet te bepalen).",
+      "checks": {
+        "jsonParses": true,
+        "nlWords": 22,
+        "enWords": 22,
+        "maxWords": true,
+        "numbersFromSource": true,
+        "forbiddenPhrases": true
+      },
+      "humanReviewed": false,
+      "modelDraft": {
+        "nl": "Iemand die in de RNI staat ingeschreven, krijgt het gezag niet te bepalen geleverd als die persoon jonger is dan 18 jaar.",
+        "en": "A person registered in the RNI is not delivered the authority to determine parental authority when they are under 18 years old."
+      },
+      "revisedBy": "orchestrating AI agent (2026-12-10) after review: model draft kept the jargon construction 'gezag niet te bepalen geleverd' and the EN distorted the meaning; still not checked by a person"
+    },
+    {
+      "ruleSha256": "109956f94857512d6815c6994d09d844c2a9df8edac022d1b260cc12ee7b49f6",
+      "sourceText": "Als er een gerechtelijke uitspraak is dat een voogd gezag heeft, dan is er sprake is van voogdij",
+      "nl": "Staat in een gerechtelijke uitspraak dat een voogd het gezag heeft? Dan is er sprake van voogdij.",
+      "en": "If a court ruling states that a guardian holds authority (gezag), this is guardianship (voogdij).",
+      "checks": {
+        "jsonParses": true,
+        "nlWords": 13,
+        "enWords": 13,
+        "maxWords": true,
+        "numbersFromSource": true,
+        "forbiddenPhrases": true
+      },
+      "humanReviewed": false,
+      "modelDraft": {
+        "nl": "Een rechter heeft bepaald dat een voogd het gezag heeft. Dit heet voogdij.",
+        "en": "A judge has ruled that a guardian has authority. This is called guardianship."
+      },
+      "revisedBy": "orchestrating AI agent (2026-12-10) after review: model draft narrowed 'gerechtelijke uitspraak' to 'rechter'; still not checked by a person"
+    },
+    {
+      "ruleSha256": "04ce3e3814ed260ece24f609c1557f9bf69c97d471a03f2699f87d977dadeda9",
+      "sourceText": "een gezagsbevraging voor een meerderjarige levert zijn gezagsrelatie met zijn niet overleden minderjarige kinderen",
+      "nl": "Een gezagsbevraging voor een meerderjarige toont zijn gezagsrelatie met zijn minderjarige kinderen die nog leven.",
+      "en": "An authority query for an adult shows his parental authority relationship with his minor children who are still alive.",
+      "checks": {
+        "jsonParses": true,
+        "nlWords": 15,
+        "enWords": 19,
+        "maxWords": true,
+        "numbersFromSource": true,
+        "forbiddenPhrases": true
+      },
+      "humanReviewed": false
+    }
+  ]
+}

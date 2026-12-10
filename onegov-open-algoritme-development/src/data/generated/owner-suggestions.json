@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-09T23:52:54.601Z",
+  "model": "glm-5.3",
+  "endpoint": "https://api.greenpt.ai/v1/chat/completions",
+  "items": [
+    {
+      "lars": "61781447",
+      "checkId": "R06",
+      "suggestion": "unclear",
+      "quote": null,
+      "field": null,
+      "note": null,
+      "quoteVerified": false,
+      "humanConfirmed": false
+    },
+    {
+      "lars": "39548375",
+      "checkId": "R06",
+      "suggestion": "yes",
+      "quote": "Het besluit wordt helemaal automatisch over het recht op en hoogte van de zorgtoeslag gedaan door het algoritme.",
+      "field": "goal",
+      "note": {
+        "nl": "Het veld besluitvormingsproces is leeg, maar het doelveld beschrijft dat de uitkomst wordt gebruikt voor het besluit over het recht op en de hoogte van de zorgtoeslag.",
+        "en": "The decision-making process field is empty, but the goal field states the outcome is used for the decision on entitlement to and amount of the healthcare benefit."
+      },
+      "quoteVerified": true,
+      "humanConfirmed": false
+    }
+  ]
+}

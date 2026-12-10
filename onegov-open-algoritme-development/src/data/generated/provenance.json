@@ -1,0 +1,59 @@
+{
+ "generator": "scripts/generate-data.py",
+ "upstream": {
+  "repository": "https://github.com/govtechnl/onegov3-open-algoritme",
+  "pinnedCommit": "7fc88e3e991e3995c687e7eeadf1f16e01f0e8fa",
+  "upstreamHeadChecked": "7fc88e3e991e3995c687e7eeadf1f16e01f0e8fa (identical to pin on 2026-12-07)"
+ },
+ "rvig": {
+  "repository": "https://github.com/BRP-API/brp-api-gezag",
+  "commit": "1d736060ff14bb912c5e970ef6de4f07db2c1597",
+  "commit_date": "2026-11-19",
+  "path": "features/specs",
+  "folders": [
+   "features/specs",
+   "features/specs/gezag-minderjarige",
+   "features/specs/gezag-meerderjarige"
+  ],
+  "licence": "EUPL-1.2",
+  "copyright": "Copyright © RvIG 2022"
+ },
+ "modificationNotice": {
+  "date": "2026-11-24",
+  "by": "govtechnl/onegov3-open-algoritme",
+  "description": "Converted from the Gherkin feature files to JSON with tooling/openalgoritme/specs.py. Step texts, rule texts and outcomes are unchanged. Added: ids, the person each '*' step is about, parsed outcomes with this repository's own type names, backgrounds repeated in every scenario, abstract scenarios expanded per example row."
+ },
+ "files": {
+  "scenarios.json": {
+   "sha256": "64c60478760bdf027b413caa425dcb55c7fa928c2a31ba48508d01b02892bb33",
+   "scenarios": 294,
+   "outcomes": 307
+  },
+  "gezag-61781447.json": {
+   "sha256": "03806d2f9ba5d349e5bbcd6b2c7c5c2d83588b5ae1b041946638b9144e145b46",
+   "recordSha256": "b376a4f3a7977cce0cd8a209f2a3f24ad5841eacdd6f44a5c8ccb2e40bb289d1",
+   "retrieved": "2026-11-24"
+  },
+  "gezag.yaml": {
+   "sha256": "d6ccdcd708d2bfa3d29028bd546616fa56685325a9629f3524d3d570101c5522"
+  },
+  "reisdocument-minderjarige.yaml": {
+   "sha256": "89d23d93898a45bae931d8d559da003153b2f1a126d68e553086be930d148896"
+  }
+ },
+ "asOf": "2026-12-07",
+ "curated": [
+  "twee-ouders-met-relatie:19",
+  "gezag-meerderjarige/meerderjarige-rni:18",
+  "gerechtelijke-uitspraak:99",
+  "gezag-meerderjarige/gezag-bij-overlijden:30"
+ ],
+ "localAmendments": [
+  {
+   "file": "decision.json",
+   "field": "gevolg.niet_te_bepalen",
+   "reason": "Review P1-6: replaced a concrete real-world instruction (uittreksel gratis opvragen bij de rechtbank) with conditional fictional-example phrasing; what a real request requires must be confirmed by the responsible organisation.",
+   "vendorSourceUnchanged": "data/besluiten/reisdocument-minderjarige.yaml"
+  }
+ ]
+}

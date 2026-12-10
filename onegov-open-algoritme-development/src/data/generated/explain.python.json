@@ -1,0 +1,342 @@
+{
+ "twee-ouders-met-relatie:19": {
+  "mode": "with-decision",
+  "doc": {
+   "title": "Uitleg bij de aanvraag van een paspoort of identiteitskaart voor Bert",
+   "notice": "Voorbeeld met fictieve personen uit de testgevallen van de Rijksdienst voor Identiteitsgegevens, gemaakt met de startrepository van OneGov #3. Dit is geen echt besluit.",
+   "sections": [
+    {
+     "title": "Waarom kijken we naar het gezag?",
+     "paragraphs": [
+      "U heeft een paspoort of identiteitskaart aangevraagd voor Bert.",
+      "Voor een paspoort of identiteitskaart voor een kind onder de 18 jaar is toestemming nodig van iedereen die het gezag over het kind heeft.",
+      "Dit staat in artikel 34 van de Paspoortwet."
+     ]
+    },
+    {
+     "title": "Wie heeft het gezag?",
+     "paragraphs": [
+      "Gerda en Aart hebben samen het gezag over Bert. Dit heet gezamenlijk ouderlijk gezag: de twee ouders hebben samen het gezag."
+     ]
+    },
+    {
+     "title": "Welke gegevens zijn gebruikt?",
+     "paragraphs": [
+      "Deze gegevens uit de Basisregistratie Personen (BRP) zijn gebruikt:"
+     ],
+     "items": [
+      "Gerda is meerderjarig",
+      "Aart is meerderjarig",
+      "Bert is ingeschreven in de BRP",
+      "Bert heeft Aart en Gerda als ouders",
+      "Bert is 7 jaar geleden geboren",
+      "Gerda en Aart zijn 8 jaar geleden gehuwd"
+     ]
+    },
+    {
+     "title": "Welke regel is toegepast?",
+     "paragraphs": [
+      "Als de ouders na de geboorte van minderjarige een periode met elkaar gehuwd zijn (geweest) of partnerschap hebben (gehad), dan hebben de ouders gezamenlijk ouderlijk gezag.",
+      "Deze regel staat in de openbare afleidingsregels van de Rijksdienst voor Identiteitsgegevens. Zie [features/specs/twee-ouders-met-relatie.feature, regel 19](https://github.com/BRP-API/brp-api-gezag/blob/1d736060ff14bb912c5e970ef6de4f07db2c1597/features/specs/twee-ouders-met-relatie.feature#L19)."
+     ]
+    },
+    {
+     "title": "Wat betekent dit voor uw aanvraag?",
+     "paragraphs": [
+      "Wij hebben daarom toestemming nodig van Gerda en Aart."
+     ],
+     "items": [
+      "Wil een ouder met gezag geen toestemming geven? Dan kunt u de rechter vragen om vervangende toestemming."
+     ]
+    },
+    {
+     "title": "Wie besliste wat?",
+     "paragraphs": [
+      "Wie het gezag heeft, bepaalt het algoritme 'De informatievraag Gezag in de BRP API Personen' van de overheid (Rijksdienst voor Identiteitsgegevens). Dat gebeurt met vaste, openbare regels en met gegevens uit de Basisregistratie Personen (BRP). Het algoritme neemt zelf geen besluit.",
+      "Het besluit over uw aanvraag neemt de gemeente.",
+      "Twijfelt de gemeente aan de uitkomst? Dan kan de gemeente dat melden bij de Rijksdienst voor Identiteitsgegevens. Zo'n terugmelding is geregeld in artikel 2.7 van het Experimentbesluit dataminimalisatie."
+     ]
+    },
+    {
+     "title": "Klopt er iets niet?",
+     "paragraphs": [
+      "Klopt een gegeven over u of uw kind niet? Vraag dan de gemeente waar u staat ingeschreven om het gegeven in de BRP te verbeteren.",
+      "Bent u het niet eens met het besluit op uw aanvraag? Dan kunt u binnen zes weken bezwaar maken bij de gemeente."
+     ]
+    },
+    {
+     "title": "Bronnen",
+     "items": [
+      "[Registratie in het Algoritmeregister](https://algoritmes.overheid.nl/nl/algoritme/oorg10103/61781447/de-informatievraag-gezag-in-de-brp-api-personen)",
+      "[Afleidingsregel: features/specs/twee-ouders-met-relatie.feature, regel 19](https://github.com/BRP-API/brp-api-gezag/blob/1d736060ff14bb912c5e970ef6de4f07db2c1597/features/specs/twee-ouders-met-relatie.feature#L19)",
+      "[Experimentbesluit dataminimalisatie](https://zoek.officielebekendmakingen.nl/stb-2024-96.html)",
+      "[Wet Basisregistratie Personen](https://wetten.overheid.nl/BWBR0033715)",
+      "[Paspoortwet, artikel 34](https://wetten.overheid.nl/BWBR0005212)",
+      "[Vervangende toestemming voor een identiteitsbewijs voor een kind (Rechtspraak)](https://www.rechtspraak.nl/onderwerpen/identiteitsbewijs-kinderen/procedure)",
+      "[Uittreksel gezagsregister opvragen (Rechtspraak)](https://rechtspraak.nl/zelf-regelen/uittreksel-gezagsregister)",
+      "[Algemene wet bestuursrecht, artikel 6:7 (bezwaartermijn van zes weken)](https://wetten.overheid.nl/BWBR0005537)"
+     ]
+    }
+   ],
+   "audit": {
+    "scenario": "twee-ouders-met-relatie:19",
+    "afleidingsregel": "features/specs/twee-ouders-met-relatie.feature:19 @ 1d736060ff14",
+    "registratie": "LARS 61781447, laatst gewijzigd 21 oktober 2024, momentopname 24 november 2026",
+    "registratiecheck": "ontbreekt: R08; aandacht: R09, R10; handmatig: R06",
+    "sjablonen": "data/uitleg/gezag.yaml; besluit: reisdocument-minderjarige",
+    "tool": "openalgoritme 0.1.0"
+   }
+  }
+ },
+ "gezag-meerderjarige/meerderjarige-rni:18": {
+  "mode": "with-decision",
+  "doc": {
+   "title": "Uitleg bij de aanvraag van een paspoort of identiteitskaart voor Mees",
+   "notice": "Voorbeeld met fictieve personen uit de testgevallen van de Rijksdienst voor Identiteitsgegevens, gemaakt met de startrepository van OneGov #3. Dit is geen echt besluit.",
+   "sections": [
+    {
+     "title": "Waarom kijken we naar het gezag?",
+     "paragraphs": [
+      "U heeft een paspoort of identiteitskaart aangevraagd voor Mees.",
+      "Voor een paspoort of identiteitskaart voor een kind onder de 18 jaar is toestemming nodig van iedereen die het gezag over het kind heeft.",
+      "Dit staat in artikel 34 van de Paspoortwet."
+     ]
+    },
+    {
+     "title": "Wie heeft het gezag?",
+     "paragraphs": [
+      "Uit de gegevens in de BRP is niet af te leiden wie het gezag over Mees heeft. Dat betekent niet dat niemand het gezag heeft. Er zijn alleen niet genoeg gegevens om het met zekerheid te zeggen.",
+      "De gezagsbepaling geeft hierbij deze toelichting: Gezag kan niet worden bepaald omdat minderjarige niet in Nederland woont."
+     ]
+    },
+    {
+     "title": "Welke gegevens zijn gebruikt?",
+     "paragraphs": [
+      "Deze gegevens uit de Basisregistratie Personen (BRP) zijn gebruikt:"
+     ],
+     "items": [
+      "Mark is ingeschreven in de BRP",
+      "Mark is meerderjarig",
+      "Marlies is ingeschreven in de BRP",
+      "Marlies is meerderjarig",
+      "Mark en Marlies zijn met elkaar gehuwd",
+      "Mees is ingeschreven in de RNI",
+      "Mees is minderjarig",
+      "Mees is in Nederland geboren",
+      "Mees is niet geëmigreerd geweest",
+      "Mees heeft Marlies als ouder 1",
+      "Mees heeft Mark als ouder 2"
+     ]
+    },
+    {
+     "title": "Welke regel is toegepast?",
+     "paragraphs": [
+      "Een persoon die in RNI staat ingeschreven krijgt gezag niet te bepalen geleverd wanneer de leeftijd lager is dan 18 jaar.",
+      "Deze regel staat in de openbare afleidingsregels van de Rijksdienst voor Identiteitsgegevens. Zie [features/specs/gezag-meerderjarige/meerderjarige-rni.feature, regel 18](https://github.com/BRP-API/brp-api-gezag/blob/1d736060ff14bb912c5e970ef6de4f07db2c1597/features/specs/gezag-meerderjarige/meerderjarige-rni.feature#L18)."
+     ]
+    },
+    {
+     "title": "Wat betekent dit voor uw aanvraag?",
+     "paragraphs": [
+      "Wij kunnen daarom niet vaststellen wie toestemming moet geven. In dit fictieve voorbeeld vragen wij u om aanvullende informatie. Wat een echt verzoek nodig heeft, moet de verantwoordelijke organisatie bevestigen."
+     ],
+     "items": [
+      "Wil een ouder met gezag geen toestemming geven? Dan kunt u de rechter vragen om vervangende toestemming."
+     ]
+    },
+    {
+     "title": "Wie besliste wat?",
+     "paragraphs": [
+      "Wie het gezag heeft, bepaalt het algoritme 'De informatievraag Gezag in de BRP API Personen' van de overheid (Rijksdienst voor Identiteitsgegevens). Dat gebeurt met vaste, openbare regels en met gegevens uit de Basisregistratie Personen (BRP). Het algoritme neemt zelf geen besluit.",
+      "Het besluit over uw aanvraag neemt de gemeente.",
+      "Twijfelt de gemeente aan de uitkomst? Dan kan de gemeente dat melden bij de Rijksdienst voor Identiteitsgegevens. Zo'n terugmelding is geregeld in artikel 2.7 van het Experimentbesluit dataminimalisatie."
+     ]
+    },
+    {
+     "title": "Klopt er iets niet?",
+     "paragraphs": [
+      "Klopt een gegeven over u of uw kind niet? Vraag dan de gemeente waar u staat ingeschreven om het gegeven in de BRP te verbeteren.",
+      "Bent u het niet eens met het besluit op uw aanvraag? Dan kunt u binnen zes weken bezwaar maken bij de gemeente."
+     ]
+    },
+    {
+     "title": "Bronnen",
+     "items": [
+      "[Registratie in het Algoritmeregister](https://algoritmes.overheid.nl/nl/algoritme/oorg10103/61781447/de-informatievraag-gezag-in-de-brp-api-personen)",
+      "[Afleidingsregel: features/specs/gezag-meerderjarige/meerderjarige-rni.feature, regel 18](https://github.com/BRP-API/brp-api-gezag/blob/1d736060ff14bb912c5e970ef6de4f07db2c1597/features/specs/gezag-meerderjarige/meerderjarige-rni.feature#L18)",
+      "[Experimentbesluit dataminimalisatie](https://zoek.officielebekendmakingen.nl/stb-2024-96.html)",
+      "[Wet Basisregistratie Personen](https://wetten.overheid.nl/BWBR0033715)",
+      "[Paspoortwet, artikel 34](https://wetten.overheid.nl/BWBR0005212)",
+      "[Vervangende toestemming voor een identiteitsbewijs voor een kind (Rechtspraak)](https://www.rechtspraak.nl/onderwerpen/identiteitsbewijs-kinderen/procedure)",
+      "[Uittreksel gezagsregister opvragen (Rechtspraak)](https://rechtspraak.nl/zelf-regelen/uittreksel-gezagsregister)",
+      "[Algemene wet bestuursrecht, artikel 6:7 (bezwaartermijn van zes weken)](https://wetten.overheid.nl/BWBR0005537)"
+     ]
+    }
+   ],
+   "audit": {
+    "scenario": "gezag-meerderjarige/meerderjarige-rni:18",
+    "afleidingsregel": "features/specs/gezag-meerderjarige/meerderjarige-rni.feature:18 @ 1d736060ff14",
+    "registratie": "LARS 61781447, laatst gewijzigd 21 oktober 2024, momentopname 24 november 2026",
+    "registratiecheck": "ontbreekt: R08; aandacht: R09, R10; handmatig: R06",
+    "sjablonen": "data/uitleg/gezag.yaml; besluit: reisdocument-minderjarige",
+    "tool": "openalgoritme 0.1.0"
+   }
+  }
+ },
+ "gerechtelijke-uitspraak:99": {
+  "mode": "with-decision",
+  "doc": {
+   "title": "Uitleg bij de aanvraag van een paspoort of identiteitskaart voor Bert",
+   "notice": "Voorbeeld met fictieve personen uit de testgevallen van de Rijksdienst voor Identiteitsgegevens, gemaakt met de startrepository van OneGov #3. Dit is geen echt besluit.",
+   "sections": [
+    {
+     "title": "Waarom kijken we naar het gezag?",
+     "paragraphs": [
+      "U heeft een paspoort of identiteitskaart aangevraagd voor Bert.",
+      "Voor een paspoort of identiteitskaart voor een kind onder de 18 jaar is toestemming nodig van iedereen die het gezag over het kind heeft.",
+      "Dit staat in artikel 34 van de Paspoortwet."
+     ]
+    },
+    {
+     "title": "Wie heeft het gezag?",
+     "paragraphs": [
+      "Het gezag over Bert ligt bij een voogd. Dit heet voogdij: iemand die geen ouder is heeft het gezag. Dat kan ook een organisatie voor jeugdzorg zijn."
+     ]
+    },
+    {
+     "title": "Welke gegevens zijn gebruikt?",
+     "paragraphs": [
+      "Deze gegevens uit de Basisregistratie Personen (BRP) zijn gebruikt:"
+     ],
+     "items": [
+      "Ariana is meerderjarig",
+      "Gerard is meerderjarig",
+      "De minderjarige persoon Bert met twee ouders Gerda en Aart die ten tijde van de geboorte van de minderjarige niet met elkaar gehuwd waren",
+      "In een gerechtelijke uitspraak is een derde tot voogd benoemd"
+     ]
+    },
+    {
+     "title": "Welke regel is toegepast?",
+     "paragraphs": [
+      "Als er een gerechtelijke uitspraak is dat een voogd gezag heeft, dan is er sprake is van voogdij.",
+      "Deze regel staat in de openbare afleidingsregels van de Rijksdienst voor Identiteitsgegevens. Zie [features/specs/gerechtelijke-uitspraak.feature, regel 99](https://github.com/BRP-API/brp-api-gezag/blob/1d736060ff14bb912c5e970ef6de4f07db2c1597/features/specs/gerechtelijke-uitspraak.feature#L99)."
+     ]
+    },
+    {
+     "title": "Wat betekent dit voor uw aanvraag?",
+     "paragraphs": [
+      "Wij hebben daarom toestemming nodig van een voogd."
+     ],
+     "items": [
+      "Wil een ouder met gezag geen toestemming geven? Dan kunt u de rechter vragen om vervangende toestemming."
+     ]
+    },
+    {
+     "title": "Wie besliste wat?",
+     "paragraphs": [
+      "Wie het gezag heeft, bepaalt het algoritme 'De informatievraag Gezag in de BRP API Personen' van de overheid (Rijksdienst voor Identiteitsgegevens). Dat gebeurt met vaste, openbare regels en met gegevens uit de Basisregistratie Personen (BRP). Het algoritme neemt zelf geen besluit.",
+      "Het besluit over uw aanvraag neemt de gemeente.",
+      "Twijfelt de gemeente aan de uitkomst? Dan kan de gemeente dat melden bij de Rijksdienst voor Identiteitsgegevens. Zo'n terugmelding is geregeld in artikel 2.7 van het Experimentbesluit dataminimalisatie."
+     ]
+    },
+    {
+     "title": "Klopt er iets niet?",
+     "paragraphs": [
+      "Klopt een gegeven over u of uw kind niet? Vraag dan de gemeente waar u staat ingeschreven om het gegeven in de BRP te verbeteren.",
+      "Bent u het niet eens met het besluit op uw aanvraag? Dan kunt u binnen zes weken bezwaar maken bij de gemeente."
+     ]
+    },
+    {
+     "title": "Bronnen",
+     "items": [
+      "[Registratie in het Algoritmeregister](https://algoritmes.overheid.nl/nl/algoritme/oorg10103/61781447/de-informatievraag-gezag-in-de-brp-api-personen)",
+      "[Afleidingsregel: features/specs/gerechtelijke-uitspraak.feature, regel 99](https://github.com/BRP-API/brp-api-gezag/blob/1d736060ff14bb912c5e970ef6de4f07db2c1597/features/specs/gerechtelijke-uitspraak.feature#L99)",
+      "[Experimentbesluit dataminimalisatie](https://zoek.officielebekendmakingen.nl/stb-2024-96.html)",
+      "[Wet Basisregistratie Personen](https://wetten.overheid.nl/BWBR0033715)",
+      "[Paspoortwet, artikel 34](https://wetten.overheid.nl/BWBR0005212)",
+      "[Vervangende toestemming voor een identiteitsbewijs voor een kind (Rechtspraak)](https://www.rechtspraak.nl/onderwerpen/identiteitsbewijs-kinderen/procedure)",
+      "[Uittreksel gezagsregister opvragen (Rechtspraak)](https://rechtspraak.nl/zelf-regelen/uittreksel-gezagsregister)",
+      "[Algemene wet bestuursrecht, artikel 6:7 (bezwaartermijn van zes weken)](https://wetten.overheid.nl/BWBR0005537)"
+     ]
+    }
+   ],
+   "audit": {
+    "scenario": "gerechtelijke-uitspraak:99",
+    "afleidingsregel": "features/specs/gerechtelijke-uitspraak.feature:99 @ 1d736060ff14",
+    "registratie": "LARS 61781447, laatst gewijzigd 21 oktober 2024, momentopname 24 november 2026",
+    "registratiecheck": "ontbreekt: R08; aandacht: R09, R10; handmatig: R06",
+    "sjablonen": "data/uitleg/gezag.yaml; besluit: reisdocument-minderjarige",
+    "tool": "openalgoritme 0.1.0"
+   }
+  }
+ },
+ "gezag-meerderjarige/gezag-bij-overlijden:30": {
+  "mode": "without-decision (scenario gezag-meerderjarige/gezag-bij-overlijden:30 asks about a meerderjarige; the decision 'reisdocument-minderjarige' needs a minderjarige. Use --besluit geen.)",
+  "doc": {
+   "title": "Uitleg: gezag van Hendrik",
+   "notice": "Voorbeeld met fictieve personen uit de testgevallen van de Rijksdienst voor Identiteitsgegevens, gemaakt met de startrepository van OneGov #3. Dit is geen echt besluit.",
+   "sections": [
+    {
+     "title": "Over wie heeft Hendrik gezag?",
+     "paragraphs": [
+      "Hendrik heeft als enige het gezag over Laura. Dit heet eenhoofdig ouderlijk gezag: één ouder heeft het gezag.",
+      "Hendrik heeft als enige het gezag over Arjan. Dit heet eenhoofdig ouderlijk gezag: één ouder heeft het gezag.",
+      "Hendrik heeft als enige het gezag over Jan. Dit heet eenhoofdig ouderlijk gezag: één ouder heeft het gezag."
+     ]
+    },
+    {
+     "title": "Welke gegevens zijn gebruikt?",
+     "paragraphs": [
+      "Deze gegevens uit de Basisregistratie Personen (BRP) zijn gebruikt:"
+     ],
+     "items": [
+      "Hendrik is meerderjarig",
+      "Laura is ingeschreven in de BRP",
+      "Laura is minderjarig",
+      "Laura is in Nederland geboren",
+      "Laura heeft Hendrik als ouder 1",
+      "Arjan is ingeschreven in de BRP",
+      "Arjan is minderjarig",
+      "Arjan is in Nederland geboren",
+      "Arjan heeft Hendrik als ouder 1",
+      "Jan is ingeschreven in de BRP",
+      "Jan is minderjarig",
+      "Jan is in Nederland geboren",
+      "Jan heeft Hendrik als ouder 1"
+     ]
+    },
+    {
+     "title": "Welke regel is toegepast?",
+     "paragraphs": [
+      "Een gezagsbevraging voor een meerderjarige levert zijn gezagsrelatie met zijn niet overleden minderjarige kinderen.",
+      "Deze regel staat in de openbare afleidingsregels van de Rijksdienst voor Identiteitsgegevens. Zie [features/specs/gezag-meerderjarige/gezag-bij-overlijden.feature, regel 30](https://github.com/BRP-API/brp-api-gezag/blob/1d736060ff14bb912c5e970ef6de4f07db2c1597/features/specs/gezag-meerderjarige/gezag-bij-overlijden.feature#L30)."
+     ]
+    },
+    {
+     "title": "Wie besliste wat?",
+     "paragraphs": [
+      "Wie het gezag heeft, bepaalt het algoritme 'De informatievraag Gezag in de BRP API Personen' van de overheid (Rijksdienst voor Identiteitsgegevens). Dat gebeurt met vaste, openbare regels en met gegevens uit de Basisregistratie Personen (BRP). Het algoritme neemt zelf geen besluit.",
+      "Twijfelt de organisatie aan de uitkomst? Dan kan de organisatie dat melden bij de Rijksdienst voor Identiteitsgegevens. Zo'n terugmelding is geregeld in artikel 2.7 van het Experimentbesluit dataminimalisatie."
+     ]
+    },
+    {
+     "title": "Bronnen",
+     "items": [
+      "[Registratie in het Algoritmeregister](https://algoritmes.overheid.nl/nl/algoritme/oorg10103/61781447/de-informatievraag-gezag-in-de-brp-api-personen)",
+      "[Afleidingsregel: features/specs/gezag-meerderjarige/gezag-bij-overlijden.feature, regel 30](https://github.com/BRP-API/brp-api-gezag/blob/1d736060ff14bb912c5e970ef6de4f07db2c1597/features/specs/gezag-meerderjarige/gezag-bij-overlijden.feature#L30)",
+      "[Experimentbesluit dataminimalisatie](https://zoek.officielebekendmakingen.nl/stb-2024-96.html)",
+      "[Wet Basisregistratie Personen](https://wetten.overheid.nl/BWBR0033715)"
+     ]
+    }
+   ],
+   "audit": {
+    "scenario": "gezag-meerderjarige/gezag-bij-overlijden:30",
+    "afleidingsregel": "features/specs/gezag-meerderjarige/gezag-bij-overlijden.feature:30 @ 1d736060ff14",
+    "registratie": "LARS 61781447, laatst gewijzigd 21 oktober 2024, momentopname 24 november 2026",
+    "registratiecheck": "ontbreekt: R08; aandacht: R09, R10; handmatig: R06",
+    "sjablonen": "data/uitleg/gezag.yaml; besluit: geen",
+    "tool": "openalgoritme 0.1.0"
+   }
+  }
+ }
+}

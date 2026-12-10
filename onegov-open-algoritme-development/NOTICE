@@ -1,0 +1,27 @@
+BesluitLens prototype — onegov-open-algoritme-development
+Copyright 2026 the BesluitLens authors
+
+This product's original code is licensed under the Apache License, Version 2.0
+(see LICENSE), unless a more specific licence is stated below.
+
+This product includes software developed as part of the oneGov3 Open Algoritme
+starter (https://github.com/govtechnl/onegov3-open-algoritme), vendored at
+commit 7fc88e3e991e3995c687e7eeadf1f16e01f0e8fa:
+  - starter code: Apache License2.0;
+  - starter texts and data: Creative Commons Attribution4.0 International
+    (CC BY4.0). Its reference licences are shipped under
+    vendor/reference-licences/.
+
+The RvIG test scenarios, rules and related data
+(vendor/onegov3-open-algoritme/data/rvig-gezag/) are
+© Rijksdienst voor Identiteitsgegevens (RvIG)2022, licensed under the
+European Union Public Licence v1.2 (EUPL-1.2).
+
+Prototype-authored texts, templates and documentation (English translations,
+interface copy, README.md, docs/) are licensed under the Creative Commons
+Attribution4.0 International licence (CC BY4.0).
+
+Fonts, bundled via Fontsource:
+  - Newsreader, Schibsted Grotesk: SIL Open Font Licence1.1;
+  - IBM Plex Mono: SIL Open Font Licence1.1 (or, at your option, the Eclipse
+    Public Licence v1.0).

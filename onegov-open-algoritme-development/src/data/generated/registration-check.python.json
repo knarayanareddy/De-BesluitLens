@@ -1,0 +1,268 @@
+{
+ "tool": "openalgoritme.check (starter, executed locally by scripts/generate-data.py)",
+ "plain": {
+  "as_of": "2026-12-07",
+  "confirmed": [],
+  "findings": [
+   {
+    "id": "R01",
+    "question": "Wat doet het algoritme?",
+    "fields": [
+     "description_short",
+     "goal"
+    ],
+    "status": "ok",
+    "message": "Korte omschrijving en doel zijn beschreven."
+   },
+   {
+    "id": "R02",
+    "question": "Welke gegevens gebruikt het?",
+    "fields": [
+     "source_data"
+    ],
+    "status": "ok",
+    "message": "31 gegevens genoemd."
+   },
+   {
+    "id": "R03",
+    "question": "Waar komen die gegevens vandaan?",
+    "fields": [
+     "source_data_grouping"
+    ],
+    "status": "ok",
+    "message": "Logisch Ontwerp BRP."
+   },
+   {
+    "id": "R04",
+    "question": "Op welke wettelijke grondslag?",
+    "fields": [
+     "lawful_basis",
+     "lawful_basis_grouping"
+    ],
+    "status": "ok",
+    "message": "Grondslag met link: Experimentbesluit dataminimalisatie, Wet Basisregistratie Personen."
+   },
+   {
+    "id": "R05",
+    "question": "Zijn de regels en de code openbaar?",
+    "fields": [
+     "methods_and_models",
+     "publiccode"
+    ],
+    "status": "ok",
+    "message": "Werking beschreven, broncode openbaar: https://github.com/BRP-API/brp-api-gezag"
+   },
+   {
+    "id": "R06",
+    "question": "Voor welke besluiten wordt de uitkomst gebruikt?",
+    "fields": [
+     "decision_making_process",
+     "impact",
+     "goal"
+    ],
+    "status": "handmatig",
+    "message": "Geen apart veld ingevuld (decision_making_process, impact). Lees Doel en impact (goal) na: staat erin voor welke besluiten de uitkomst wordt gebruikt?"
+   },
+   {
+    "id": "R07",
+    "question": "Kijkt er een mens mee, en wie beslist?",
+    "fields": [
+     "human_intervention"
+    ],
+    "status": "ok",
+    "message": "Menselijke tussenkomst is beschreven."
+   },
+   {
+    "id": "R08",
+    "question": "Wat kan een inwoner doen als de uitkomst niet klopt?",
+    "fields": [
+     "objection_procedure"
+    ],
+    "status": "ontbreekt",
+    "message": "Geen route voor inwoners beschreven om een uitkomst aan te vechten of een gegeven te laten verbeteren (objection_procedure is leeg)."
+   },
+   {
+    "id": "R09",
+    "question": "Zijn de impacttoetsen in te zien?",
+    "fields": [
+     "impacttoetsen_grouping"
+    ],
+    "status": "aandacht",
+    "message": "Niet openbaar: Data Protection Impact Assessment (DPIA) (Opvraagbaar via info@rvig.nl)."
+   },
+   {
+    "id": "R10",
+    "question": "Is de registratie actueel?",
+    "fields": [
+     "create_dt"
+    ],
+    "status": "aandacht",
+    "message": "Laatst gewijzigd op 21 oktober 2024, 777 dagen voor 7 december 2026: meer dan een jaar niet bijgewerkt."
+   },
+   {
+    "id": "R11",
+    "question": "Bij wie kan iemand terecht met vragen?",
+    "fields": [
+     "contact_email"
+    ],
+    "status": "ok",
+    "message": "Contact: Info@rvig.nl"
+   }
+  ],
+  "summary": {
+   "ok": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R07",
+    "R11"
+   ],
+   "ontbreekt": [
+    "R08"
+   ],
+   "aandacht": [
+    "R09",
+    "R10"
+   ],
+   "handmatig": [
+    "R06"
+   ]
+  },
+  "melding": "Aan: Info@rvig.nl\nOnderwerp: Aanvulling registratie 'De informatievraag Gezag in de BRP API Personen' (LARS 61781447)\n\nBeste beheerder van deze algoritmeregistratie,\n\nBij een besluit willen we uitleggen welke rol dit algoritme speelde. Daarvoor gebruiken we de registratie in het Algoritmeregister. Deze informatie ontbreekt nog:\n\n- Wat kan een inwoner doen als de uitkomst niet klopt? Geen route voor inwoners beschreven om een uitkomst aan te vechten of een gegeven te laten verbeteren (objection_procedure is leeg).\n\nDeze punten vragen aandacht:\n\n- Zijn de impacttoetsen in te zien? Niet openbaar: Data Protection Impact Assessment (DPIA) (Opvraagbaar via info@rvig.nl).\n- Is de registratie actueel? Laatst gewijzigd op 21 oktober 2024, 777 dagen voor 7 december 2026: meer dan een jaar niet bijgewerkt.\n\nRegistratie: https://algoritmes.overheid.nl/nl/algoritme/oorg10103/61781447/de-informatievraag-gezag-in-de-brp-api-personen\n\nCONCEPT. Opgesteld door de registratiecheck van de startrepository govtechnl/onegov3-open-algoritme. Er is niets verstuurd.\n\n---\nNog door een mens te beoordelen, niet in dit bericht opgenomen (bevestig met --bevestig <id> als het echt ontbreekt):\n- R06 Voor welke besluiten wordt de uitkomst gebruikt? Geen apart veld ingevuld (decision_making_process, impact). Lees Doel en impact (goal) na: staat erin voor welke besluiten de uitkomst wordt gebruikt?"
+ },
+ "confirmed_R06": {
+  "as_of": "2026-12-07",
+  "confirmed": [
+   "R06"
+  ],
+  "findings": [
+   {
+    "id": "R01",
+    "question": "Wat doet het algoritme?",
+    "fields": [
+     "description_short",
+     "goal"
+    ],
+    "status": "ok",
+    "message": "Korte omschrijving en doel zijn beschreven."
+   },
+   {
+    "id": "R02",
+    "question": "Welke gegevens gebruikt het?",
+    "fields": [
+     "source_data"
+    ],
+    "status": "ok",
+    "message": "31 gegevens genoemd."
+   },
+   {
+    "id": "R03",
+    "question": "Waar komen die gegevens vandaan?",
+    "fields": [
+     "source_data_grouping"
+    ],
+    "status": "ok",
+    "message": "Logisch Ontwerp BRP."
+   },
+   {
+    "id": "R04",
+    "question": "Op welke wettelijke grondslag?",
+    "fields": [
+     "lawful_basis",
+     "lawful_basis_grouping"
+    ],
+    "status": "ok",
+    "message": "Grondslag met link: Experimentbesluit dataminimalisatie, Wet Basisregistratie Personen."
+   },
+   {
+    "id": "R05",
+    "question": "Zijn de regels en de code openbaar?",
+    "fields": [
+     "methods_and_models",
+     "publiccode"
+    ],
+    "status": "ok",
+    "message": "Werking beschreven, broncode openbaar: https://github.com/BRP-API/brp-api-gezag"
+   },
+   {
+    "id": "R06",
+    "question": "Voor welke besluiten wordt de uitkomst gebruikt?",
+    "fields": [
+     "decision_making_process",
+     "impact",
+     "goal"
+    ],
+    "status": "ontbreekt",
+    "message": "Niet gevonden in de registratie (handmatig beoordeeld)."
+   },
+   {
+    "id": "R07",
+    "question": "Kijkt er een mens mee, en wie beslist?",
+    "fields": [
+     "human_intervention"
+    ],
+    "status": "ok",
+    "message": "Menselijke tussenkomst is beschreven."
+   },
+   {
+    "id": "R08",
+    "question": "Wat kan een inwoner doen als de uitkomst niet klopt?",
+    "fields": [
+     "objection_procedure"
+    ],
+    "status": "ontbreekt",
+    "message": "Geen route voor inwoners beschreven om een uitkomst aan te vechten of een gegeven te laten verbeteren (objection_procedure is leeg)."
+   },
+   {
+    "id": "R09",
+    "question": "Zijn de impacttoetsen in te zien?",
+    "fields": [
+     "impacttoetsen_grouping"
+    ],
+    "status": "aandacht",
+    "message": "Niet openbaar: Data Protection Impact Assessment (DPIA) (Opvraagbaar via info@rvig.nl)."
+   },
+   {
+    "id": "R10",
+    "question": "Is de registratie actueel?",
+    "fields": [
+     "create_dt"
+    ],
+    "status": "aandacht",
+    "message": "Laatst gewijzigd op 21 oktober 2024, 777 dagen voor 7 december 2026: meer dan een jaar niet bijgewerkt."
+   },
+   {
+    "id": "R11",
+    "question": "Bij wie kan iemand terecht met vragen?",
+    "fields": [
+     "contact_email"
+    ],
+    "status": "ok",
+    "message": "Contact: Info@rvig.nl"
+   }
+  ],
+  "summary": {
+   "ok": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R07",
+    "R11"
+   ],
+   "ontbreekt": [
+    "R06",
+    "R08"
+   ],
+   "aandacht": [
+    "R09",
+    "R10"
+   ],
+   "handmatig": []
+  },
+  "melding": "Aan: Info@rvig.nl\nOnderwerp: Aanvulling registratie 'De informatievraag Gezag in de BRP API Personen' (LARS 61781447)\n\nBeste beheerder van deze algoritmeregistratie,\n\nBij een besluit willen we uitleggen welke rol dit algoritme speelde. Daarvoor gebruiken we de registratie in het Algoritmeregister. Deze informatie ontbreekt nog:\n\n- Voor welke besluiten wordt de uitkomst gebruikt? Niet gevonden in de registratie (handmatig beoordeeld).\n- Wat kan een inwoner doen als de uitkomst niet klopt? Geen route voor inwoners beschreven om een uitkomst aan te vechten of een gegeven te laten verbeteren (objection_procedure is leeg).\n\nDeze punten vragen aandacht:\n\n- Zijn de impacttoetsen in te zien? Niet openbaar: Data Protection Impact Assessment (DPIA) (Opvraagbaar via info@rvig.nl).\n- Is de registratie actueel? Laatst gewijzigd op 21 oktober 2024, 777 dagen voor 7 december 2026: meer dan een jaar niet bijgewerkt.\n\nRegistratie: https://algoritmes.overheid.nl/nl/algoritme/oorg10103/61781447/de-informatievraag-gezag-in-de-brp-api-personen\n\nCONCEPT. Opgesteld door de registratiecheck van de startrepository govtechnl/onegov3-open-algoritme. Er is niets verstuurd."
+ }
+}
