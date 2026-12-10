@@ -806,7 +806,7 @@ export const nl = {
       },
     },
     chooseHint: "Weet u het niet zeker? Een vraag stellen of een mens opnieuw laten kijken kan altijd eerst.",
-    objectionGeneral: "In het algemeen kunt u binnen zes weken na de bekendmaking van een besluit bezwaar maken (artikel 6:7 Awb). Voor dit fictieve voorbeeld berekenen we geen termijn.",
+    objectionGeneral: "In het algemeen kunt u binnen zes weken na de bekendmaking van een besluit bezwaar maken (artikel 6:7 van de Algemene wet bestuursrecht, Awb). Voor dit fictieve voorbeeld berekenen we geen termijn.",
     objectionGezagCaveat: "Bij het gezag-voorbeeld is de uitleg van RvIG informatie, geen besluit zelf. Een bezwaar zou zich richten tegen een besluit van de gemeente, bijvoorbeeld over het reisdocument.",
     s2Lede: "Waar gaat uw zorg over? Kies wat van toepassing is. U kunt ook niets kiezen.",
     s2Facts: "Gegevens uit de uitleg",

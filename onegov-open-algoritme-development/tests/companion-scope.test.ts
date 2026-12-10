@@ -146,7 +146,7 @@ describe("the route enforces the same wall", () => {
 
   const call = async (role?: string) => {
     const { POST } = await import("@/app/api/companion/ai/route");
-    const body = { slug: TENSE, lang: "nl", question: "Wat heeft de beoordelaar gemarkeerd?", ...(role ? { role } : {}) };
+    const body = { slug: TENSE, lang: "nl", question: "Wat heeft de beoordelaar gemarkeerd?", ...(role ? { role } : {}), view: role ?? "resident" };
     return POST(
       new Request("http://localhost/api/companion/ai", {
         method: "POST",

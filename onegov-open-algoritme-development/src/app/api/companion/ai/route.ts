@@ -115,12 +115,9 @@ export async function POST(req: Request): Promise<Response> {
   const lang = typeof body.lang === "string" && isLang(body.lang) ? body.lang : null;
   const slug = typeof body.slug === "string" ? body.slug.slice(0, 200) : "";
   const question = typeof body.question === "string" ? body.question.slice(0, MAX_QUESTION_CHARS + 1) : "";
-  // Unknown values fall back to the narrowest scope, never to the widest. A
-  // role of "reviewer" is downgraded to "resident" when the request declares
-  // any view other than "reviewer" (the resident companion always declares
-  // view "resident"). A bare role "reviewer" with no view keeps the reviewer
-  // scope, as before (see companion-scope.test.ts).
-  const declaredView = body.view === undefined ? "reviewer" : body.view;
+  // Unknown values fall back to the narrowest scope, never to the widest. Reviewer
+  // scope needs an explicit view "reviewer"; a missing or other view is resident.
+  const declaredView = body.view === undefined ? "resident" : body.view;
   const role: CompanionRole = body.role === "reviewer" && declaredView === "reviewer" ? "reviewer" : "resident";
   if (!lang || !question.trim()) return json({ status: "bad_request" }, 400);
   if (question.length > MAX_QUESTION_CHARS) return json({ status: "question_too_long" }, 400);

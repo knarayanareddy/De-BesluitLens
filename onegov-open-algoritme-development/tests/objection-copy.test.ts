@@ -14,9 +14,9 @@ const MONTHS =
 describe("general objection sentence", () => {
   it("exists in both languages and names the six-week period and art. 6:7 Awb", () => {
     expect(nl.problem.objectionGeneral).toMatch(/binnen zes weken na de bekendmaking van een besluit/);
-    expect(nl.problem.objectionGeneral).toMatch(/artikel 6:7 Awb/);
+    expect(nl.problem.objectionGeneral).toMatch(/artikel 6:7 van de Algemene wet bestuursrecht, Awb/);
     expect(en.problem.objectionGeneral).toMatch(/within six weeks after a decision is announced/);
-    expect(en.problem.objectionGeneral).toMatch(/article 6:7 Awb/);
+    expect(en.problem.objectionGeneral).toMatch(/article 6:7 of the General Administrative Law Act, Awb/);
   });
 
   it("states no case-specific date or calculated deadline", () => {

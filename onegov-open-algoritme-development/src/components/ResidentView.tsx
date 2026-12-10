@@ -482,9 +482,11 @@ function Why({ pkg, lang, t, onEvidence }: { pkg: EvidencePackage; lang: Lang; t
         <p className="measure text-ink-2">{w.lede}</p>
       </div>
 
-      {/* The "why" in one generated sentence: rule + data + outcome, with the
-          decisive item explicitly not established. Same template for every case
-          (src/lib/evidence/reason.ts) — the steps below show the parts. */}
+      {/*
+        The "why" in one generated sentence. Two templates: the curated cases cite
+        the rule and the case data; the 290 uncurated cases only name the rule the
+        test case is filed under and its expected outcome (src/lib/evidence/reason.ts).
+      */}
       <section aria-labelledby="reason-h" className="reason-sentence">
         <p className="kicker" id="reason-h">
           {w.reasonKicker}
@@ -496,9 +498,12 @@ function Why({ pkg, lang, t, onEvidence }: { pkg: EvidencePackage; lang: Lang; t
             dutch={[dutchRuleQuoted(pkg.rules[0]), pkg.outcomes[0]?.term.nl]}
           />
         </p>
+        <p className="small">
+          <a href="#glossary">{t.resident.glossary.title} ↓</a>
+        </p>
       </section>
 
-      <Glossary t={t} />
+      
 
       <ol className="space-y-0">
         {/* step 1 */}

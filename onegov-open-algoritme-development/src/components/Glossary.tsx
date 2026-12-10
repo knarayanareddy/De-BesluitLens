@@ -8,7 +8,7 @@ import type { Dict } from "@/lib/dict/nl";
 export function Glossary({ t }: { t: Dict }) {
   const g = t.resident.glossary;
   return (
-    <details className="sheet p-5 sm:p-6" data-testid="glossary">
+    <details className="sheet p-5 sm:p-6" id="glossary" data-testid="glossary">
       <summary className="display-sm cursor-pointer text-xl">{g.title}</summary>
       <p className="mt-3 measure text-sm text-ink-2">{g.lede}</p>
       <dl className="mt-4 space-y-4">

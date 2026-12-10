@@ -210,7 +210,7 @@ describe("POST /api/companion/ai in reviewer scope", () => {
     }
   });
 
-  it("a bare role of reviewer with no view keeps the reviewer scope (existing contract, companion-scope.test.ts)", async () => {
+  it("a bare role of reviewer with no declared view is downgraded to resident (no tension claims)", async () => {
     vi.stubEnv("GREENPT_API_KEY", "");
     vi.stubEnv("BESLUITLENS_AI_ENDPOINT", ENDPOINT);
     const fetchMock = vi.fn().mockResolvedValue(
@@ -218,8 +218,8 @@ describe("POST /api/companion/ai in reviewer scope", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     const res = await post({ slug: MEES, lang: "nl", question: "welke regel?", role: "reviewer" });
-    expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ claimIds: [tensionClaim.id] });
+    expect(res.status).toBe(502);
+    expect(await res.json()).toEqual({ status: "fallback", reason: "invalid_ids" });
   });
 
   it("a resident-downgraded request that cites a tension claim is rejected (invalid_ids)", async () => {

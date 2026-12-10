@@ -806,7 +806,7 @@ export const en: Dict = {
       },
     },
     chooseHint: "Not sure? Asking a question or asking a person to look again can always come first.",
-    objectionGeneral: "In general, you can object within six weeks after a decision is announced (article 6:7 Awb). For this fictional example we do not calculate a deadline.",
+    objectionGeneral: "In general, you can object within six weeks after a decision is announced (article 6:7 of the General Administrative Law Act, Awb). For this fictional example we do not calculate a deadline.",
     objectionGezagCaveat: "In the gezag example, the RvIG explanation is information, not a decision in itself. An objection would be directed at a decision of the municipality, for example about the travel document.",
     s2Lede: "What is your concern about? Choose what applies. You can also choose nothing.",
     s2Facts: "Data items from the explanation",
