@@ -20,6 +20,19 @@ test("resident overview: four resident questions in default mode; annotations be
   await expect(start.getByRole("heading", { name: "Waarom?" })).toBeVisible();
   await expect(start.getByRole("heading", { name: "Wat staat niet vast?" })).toBeVisible();
   await expect(start.getByRole("heading", { name: "Wat kunt u doen?" })).toBeVisible();
+  // the "what can you do" card lists concrete numbered steps, ending with the no-send line
+  const steps = start.getByTestId("next-steps").locator("li");
+  await expect(steps).toHaveCount(5);
+  await expect(steps.nth(0)).toContainText("Controleer uw gegevens");
+  await expect(steps.nth(0).getByRole("link", { name: "Officiële bron" })).toHaveAttribute(
+    "href",
+    /rijksoverheid\.nl\/documenten\/vraag-en-antwoord\/privacy-en-persoonsgegevens/,
+  );
+  await expect(steps.nth(3).getByRole("link", { name: "Officiële bron" })).toHaveAttribute(
+    "href",
+    /rijksoverheid\.nl\/documenten\/vraag-en-antwoord\/bezwaar-en-beroep/,
+  );
+  await expect(start.getByText("Er wordt niets automatisch verstuurd.")).toBeVisible();
 
   // the generated "why" sentence names rule, data and outcome (not curated prose)
   const whyCard = start.locator(".start-card").nth(1);
