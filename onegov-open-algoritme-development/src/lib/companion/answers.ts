@@ -699,6 +699,14 @@ const POSTCODE_LABELLED = /\bpostcode\b\s*(?:is|:)?\s*[1-9]\d{3}\s?[A-Za-z]{2}(?
 /** Postcode and house number given in separate clauses ("postcode is … en mijn huisnummer is 12"). */
 const POSTCODE_AND_HOUSE_NUMBER = /\bpostcode\b[^\n]{0,40}?\bhuisnummer\b[^\d\n]{0,10}\d/i;
 const NOT_POSTCODE_LETTERS = new Set(["en", "of", "na", "in", "op", "de", "te", "om", "is", "er", "ik", "je", "ze", "me", "we", "al"]);
+/**
+ * A bare postcode is personal data too (it narrows to a handful of addresses).
+ * Written together in any case ("2613ZG", "2613zg"), or spaced with capitals
+ * ("2613 ZG"). A spaced lowercase pair ("2026 en") is usually a year and a word,
+ * so it is not flagged unless named as a postcode (POSTCODE_LABELLED).
+ */
+const POSTCODE_COMPACT = /(?<![\dA-Za-z])[1-9]\d{3}([A-Za-z]{2})(?![A-Za-z\d])/g;
+const POSTCODE_SPACED_CAPS = /(?<![\dA-Za-z])[1-9]\d{3} ([A-Z]{2})(?![A-Za-z\d])/g;
 
 /** Digit groups separated by single spaces or dots, e.g. "123 456 789". */
 const GROUPED_DIGITS = /(?<![\d.,])(?<!(?:€|euro|eur)\s?)\d{1,4}(?:[ .]\d{1,4}){2,}(?!\d)(?!\s?(?:euro|eur)\b)/gi;
@@ -706,8 +714,10 @@ const GROUPED_DIGITS = /(?<![\d.,])(?<!(?:€|euro|eur)\s?)\d{1,4}(?:[ .]\d{1,4}
 export function looksLikeIdentifier(text: string): boolean {
   if (IDENTIFIER_PATTERNS.some((re) => re.test(text))) return true;
   if (POSTCODE_LABELLED.test(text) || POSTCODE_AND_HOUSE_NUMBER.test(text)) return true;
-  for (const match of text.matchAll(POSTCODE_THEN_NUMBER)) {
-    if (!NOT_POSTCODE_LETTERS.has(match[1].toLowerCase())) return true;
+  for (const re of [POSTCODE_THEN_NUMBER, POSTCODE_COMPACT, POSTCODE_SPACED_CAPS]) {
+    for (const match of text.matchAll(re)) {
+      if (!NOT_POSTCODE_LETTERS.has(match[1].toLowerCase())) return true;
+    }
   }
   // Grouped digits count only when they add up to a BSN-sized run; amounts
   // written with a euro sign ("€ 1.250.000", "1.250.000 euro") are excluded.
