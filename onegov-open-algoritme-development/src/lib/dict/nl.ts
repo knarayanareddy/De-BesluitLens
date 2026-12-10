@@ -572,6 +572,15 @@ export const nl = {
       empty: "Het pakket geeft hier geen open punten aan.",
       cites: "Bron:",
     },
+    modeBadge: {
+      resident: "Modus: Inwoner",
+      reviewer: "Modus: Beoordelaar (behandelaar/expert)",
+    },
+    reviewerSuggested: [
+      "Wat ontbreekt er in deze uitleg?",
+      "Welke feiten zijn niet geverifieerd?",
+      "Waar spreken de genoemde reden en de feiten elkaar tegen?",
+    ],
     speech: {
       btn: "Spreken (experimenteel)",
       unavailable: "Spraaknotatie is niet beschikbaar in deze browser. Typ uw vraag in plaats daarvan.",

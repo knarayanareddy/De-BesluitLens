@@ -573,6 +573,15 @@ export const en: Dict = {
       empty: "The package names no open points here.",
       cites: "Source:",
     },
+    modeBadge: {
+      resident: "Mode: Resident",
+      reviewer: "Mode: Reviewer (case handler/expert)",
+    },
+    reviewerSuggested: [
+      "What is missing from this explanation?",
+      "Which facts are unverified?",
+      "Where do the stated reason and the facts disagree?",
+    ],
     speech: {
       btn: "Dictate (experimental)",
       unavailable: "Speech input is not available in this browser. Type your question instead.",

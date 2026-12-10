@@ -654,11 +654,16 @@ export function CompanionPanel({
   }
 
   return (
-    <section className="companion" aria-labelledby={`${uid}-title`}>
+    <section className="companion" aria-labelledby={`${uid}-title ${uid}-mode`}>
       <p className="kicker">{c.kicker}</p>
       <h2 id={`${uid}-title`} className="display-sm text-[1.9rem]">
         {c.title}
       </h2>
+      <p className="small" id={`${uid}-mode`}>
+        <span className="chip" data-tone={role === "reviewer" ? "warn" : "ok"}>
+          {c.modeBadge[role]}
+        </span>
+      </p>
       {contextLabel && (
         <p className="small ask-context-label">
           <span className="chip" data-tone="ok">
@@ -681,16 +686,22 @@ export function CompanionPanel({
           {c.suggested}
         </p>
         <div className="start-ctas" role="group" aria-labelledby={`${uid}-suggested-label`}>
-          {suggested.map((card) => (
-            <button
-              key={card.id}
-              type="button"
-              className="chip choice"
-              onClick={() => void submit(card.question[lang])}
-            >
-              {card.question[lang]}
-            </button>
-          ))}
+          {role === "reviewer"
+            ? c.reviewerSuggested.map((question) => (
+                <button key={question} type="button" className="chip choice" onClick={() => void submit(question)}>
+                  {question}
+                </button>
+              ))
+            : suggested.map((card) => (
+                <button
+                  key={card.id}
+                  type="button"
+                  className="chip choice"
+                  onClick={() => void submit(card.question[lang])}
+                >
+                  {card.question[lang]}
+                </button>
+              ))}
         </div>
       </div>
 
